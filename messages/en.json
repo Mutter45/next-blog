@@ -18,12 +18,15 @@
     "codeCommits": "Code Commits",
     "codeCommitsDesc": "Real-time sync GitHub commit records, showcase programming activity",
     "stats": {
-      "leetcode": "LeetCode Problems",
-      "articles": "Tech Articles",
-      "commits": "Days Recorded",
-      "passion": "Learning Passion"
+      "leetcode": "Algorithm articles",
+      "articles": "Total articles",
+      "commits": "Categories",
+      "passion": "Tags"
     },
-    "footer": "© 2025 Personal Blog. Built with ❤️ and Next.js"
+    "footer": "© {year} Personal tech blog · Built with Next.js",
+    "eyebrow": "DEVELOPER SPACE",
+    "topicsTitle": "Explore topics",
+    "statsTitle": "Blog index"
   },
   "blog": {
     "title": "Tech Blog",
@@ -36,7 +39,12 @@
     "readingTime": "min read",
     "viewMore": "View More Articles",
     "shareArticle": "Share Article",
-    "thanks": "Thanks for reading! If this article helps you, please share it with others."
+    "thanks": "Thanks for reading! If this article helps you, please share it with others.",
+    "all": "All",
+    "search": "Search titles, summaries or tags",
+    "linkCopied": "Link copied",
+    "copyFailed": "Could not copy. Please copy the address manually.",
+    "originalLanguage": "The article body is available in Chinese."
   },
   "commits": {
     "title": "GitHub Commit History",
@@ -53,12 +61,6 @@
     "sampleNote": "Sample of the head commit from up to 20 recent public pushes. Activity may be incomplete.",
     "noData": "No data available, or the GitHub request failed."
   },
-  "theme": {
-    "light": "Light Theme",
-    "dark": "Dark Theme",
-    "system": "Follow System",
-    "select": "Choose theme"
-  },
   "palette": {
     "open": "Open color palette",
     "title": "Blog colors",
@@ -70,5 +72,16 @@
     "pink": "Rose pink",
     "orange": "Warm orange",
     "teal": "Mint teal"
+  },
+  "theme": {
+    "light": "Light Theme",
+    "dark": "Dark Theme",
+    "system": "Follow System",
+    "select": "Choose theme"
+  },
+  "about": {
+    "title": "About the blog",
+    "description": "Mutter’s personal technical blog, with notes on algorithms, TypeScript, Node.js and learning to code.",
+    "read": "Read the blog"
   }
 }

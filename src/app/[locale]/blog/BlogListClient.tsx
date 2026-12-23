@@ -1,13 +1,15 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
+import { useState } from 'react'
 import { Calendar, Clock, ArrowRight, Code, BookOpen, Zap, Server } from 'lucide-react'
 import { BlogPostMeta } from '@/lib/types'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 interface BlogListProps {
   posts: BlogPostMeta[]
+  initialCategory?: string
 }
 
 const categoryIcons = {
@@ -18,11 +20,22 @@ const categoryIcons = {
   general: BookOpen,
 }
 
-export default function BlogListClient({ posts }: BlogListProps) {
+export default function BlogListClient({ posts, initialCategory = 'all' }: BlogListProps) {
   const t = useTranslations('blog')
+  const locale = useLocale()
+  const [category, setCategory] = useState(initialCategory)
+  const [query, setQuery] = useState('')
+  const filtered = posts.filter(
+    (post) =>
+      (category === 'all' || post.category === category) &&
+      [post.title, post.excerpt, ...post.tags]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  )
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="page-content">
       {/* 主要内容 */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* 页面标题 */}
@@ -47,17 +60,28 @@ export default function BlogListClient({ posts }: BlogListProps) {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-wrap justify-center gap-4 mb-12"
         >
-          {Object.keys(categoryIcons).map((category) => {
-            const Icon = categoryIcons[category as keyof typeof categoryIcons]
-            const count = posts.filter((post) => post.category === category).length
+          <button
+            type="button"
+            aria-pressed={category === 'all'}
+            onClick={() => setCategory('all')}
+            className="glass-card rounded-full px-6 py-3 text-primary"
+          >
+            {t('all')}
+          </button>
+          {Object.keys(categoryIcons).map((item) => {
+            const Icon = categoryIcons[item as keyof typeof categoryIcons]
+            const count = posts.filter((post) => post.category === item).length
 
             return (
               <button
-                key={category}
+                key={item}
+                type="button"
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
                 className="flex items-center gap-2 px-6 py-3 rounded-full glass-card text-primary hover:bg-muted transition-colors"
               >
                 <Icon size={20} />
-                <span className="capitalize">{category}</span>
+                <span className="capitalize">{item}</span>
                 <span className="bg-muted px-3 py-1 rounded-full text-sm text-secondary">
                   {count}
                 </span>
@@ -66,9 +90,19 @@ export default function BlogListClient({ posts }: BlogListProps) {
           })}
         </motion.div>
 
+        <div className="max-w-lg mx-auto mb-8">
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t('search')}
+            aria-label={t('search')}
+            className="w-full rounded-lg border border-border bg-background p-3 text-primary"
+          />
+        </div>
         {/* 博客列表 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {posts.map((post, index) => {
+          {filtered.map((post, index) => {
             const Icon = categoryIcons[post.category]
 
             return (
@@ -116,7 +150,12 @@ export default function BlogListClient({ posts }: BlogListProps) {
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-1">
                       <Calendar size={16} />
-                      <span>{new Date(post.date).toLocaleDateString('zh-CN')}</span>
+                      <span>
+                        {new Intl.DateTimeFormat(locale, {
+                          dateStyle: 'medium',
+                          timeZone: 'UTC',
+                        }).format(new Date(post.date + 'T00:00:00Z'))}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock size={16} />
@@ -128,15 +167,12 @@ export default function BlogListClient({ posts }: BlogListProps) {
                 </div>
 
                 {/* 阅读更多按钮 */}
-                <Link href={`/blog/${post.slug}`}>
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-200"
-                  >
-                    {t('readMore')}
-                    <ArrowRight size={16} />
-                  </motion.button>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-200"
+                >
+                  {t('readMore')}
+                  <ArrowRight size={16} />
                 </Link>
               </motion.article>
             )
@@ -144,7 +180,7 @@ export default function BlogListClient({ posts }: BlogListProps) {
         </div>
 
         {/* 空状态 */}
-        {posts.length === 0 && (
+        {filtered.length === 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

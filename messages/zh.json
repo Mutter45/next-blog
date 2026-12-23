@@ -18,12 +18,15 @@
     "codeCommits": "代码提交",
     "codeCommitsDesc": "实时同步GitHub提交记录，展示编程活跃度",
     "stats": {
-      "leetcode": "LeetCode题目",
-      "articles": "技术文章",
-      "commits": "持续记录",
-      "passion": "学习热情"
+      "leetcode": "算法文章",
+      "articles": "文章总数",
+      "commits": "文章分类",
+      "passion": "标签数量"
     },
-    "footer": "© 2025 个人博客. 用 ❤️ 和 Next.js 构建"
+    "footer": "© {year} 个人技术博客 · 基于 Next.js 构建",
+    "eyebrow": "个人开发者空间",
+    "topicsTitle": "探索内容",
+    "statsTitle": "博客数据"
   },
   "blog": {
     "title": "技术博客",
@@ -36,7 +39,12 @@
     "readingTime": "分钟阅读",
     "viewMore": "查看更多文章",
     "shareArticle": "分享文章",
-    "thanks": "感谢阅读！如果这篇文章对你有帮助，欢迎分享给更多人。"
+    "thanks": "感谢阅读！如果这篇文章对你有帮助，欢迎分享给更多人。",
+    "all": "全部",
+    "search": "搜索标题、摘要或标签",
+    "linkCopied": "链接已复制",
+    "copyFailed": "复制失败，请手动复制地址",
+    "originalLanguage": "本文正文暂未翻译，以下为中文原文。"
   },
   "commits": {
     "title": "GitHub 提交记录",
@@ -53,12 +61,6 @@
     "sampleNote": "统计范围为最近最多 20 次公开推送的末次提交，可能不完整。",
     "noData": "暂无可用数据，或 GitHub 请求失败。"
   },
-  "theme": {
-    "light": "浅色主题",
-    "dark": "深色主题",
-    "system": "跟随系统",
-    "select": "选择主题"
-  },
   "palette": {
     "open": "打开调色盘",
     "title": "博客配色",
@@ -70,5 +72,16 @@
     "pink": "玫瑰粉",
     "orange": "暖橙",
     "teal": "薄荷青"
+  },
+  "theme": {
+    "light": "浅色主题",
+    "dark": "深色主题",
+    "system": "跟随系统",
+    "select": "选择主题"
+  },
+  "about": {
+    "title": "关于博客",
+    "description": "Mutter 的个人技术博客，记录算法练习、TypeScript 和 Node.js 等技术学习笔记。",
+    "read": "阅读博客"
   }
 }

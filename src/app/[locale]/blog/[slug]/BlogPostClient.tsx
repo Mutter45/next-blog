@@ -1,10 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { Calendar, Clock, Tag, Share2, Code, BookOpen, Zap, Server } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
+import ShareButton from '@/components/ShareButton'
+import { Calendar, Clock, Tag, Code, BookOpen, Zap, Server } from 'lucide-react'
 import { BlogPost } from '@/lib/types'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 interface BlogPostProps {
   post: BlogPost
@@ -20,10 +21,11 @@ const categoryIcons = {
 
 export default function BlogPostClient({ post }: BlogPostProps) {
   const t = useTranslations('blog')
+  const locale = useLocale()
   const Icon = categoryIcons[post.category]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="page-content">
       {/* 主要内容 */}
       <main className="container mx-auto px-6 py-12">
         <article className="max-w-4xl mx-auto">
@@ -62,10 +64,7 @@ export default function BlogPostClient({ post }: BlogPostProps) {
                   {post.readingTime} {t('readingTime')}
                 </span>
               </div>
-              <button className="flex items-center gap-2 hover:text-secondary transition-colors">
-                <Share2 size={20} />
-                <span>{t('share')}</span>
-              </button>
+              <ShareButton className="flex items-center gap-2 hover:text-secondary transition-colors" />
             </div>
 
             {/* 标签 */}
@@ -82,6 +81,11 @@ export default function BlogPostClient({ post }: BlogPostProps) {
             </div>
           </motion.header>
 
+          {post.contentLocale && post.contentLocale !== locale && (
+            <p role="note" className="text-secondary mb-4">
+              {t('originalLanguage')}
+            </p>
+          )}
           {/* 文章内容 */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -100,25 +104,20 @@ export default function BlogPostClient({ post }: BlogPostProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-16 pt-8 border-t border-border"
+            className="mt-16 pt-8"
           >
             <div className="text-center">
               <p className="text-secondary mb-6">{t('thanks')}</p>
 
               <div className="flex justify-center gap-4">
-                <Link href="/blog">
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200"
-                  >
-                    {t('viewMore')}
-                  </motion.button>
+                <Link
+                  href="/blog"
+                  className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200"
+                >
+                  {t('viewMore')}
                 </Link>
 
-                <button className="bg-transparent text-foreground border border-border px-8 py-3 rounded-full font-semibold transition-all duration-200">
-                  {t('shareArticle')}
-                </button>
+                <ShareButton className="bg-muted text-foreground px-8 py-3 rounded-full font-semibold flex items-center gap-2" />
               </div>
             </div>
           </motion.footer>
