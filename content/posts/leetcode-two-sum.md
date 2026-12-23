@@ -4,6 +4,10 @@ date: '2024-01-15'
 excerpt: '深入分析LeetCode第一题两数之和的多种解法，重点介绍哈希表解法的时间复杂度优化思路。'
 category: 'leetcode'
 tags: ['算法', '哈希表', '数组', '双指针']
+translations:
+  en:
+    title: 'LeetCode 1. Two Sum — Hash Map Approach'
+    excerpt: 'Compare brute force and a hash map for Two Sum.'
 ---
 
 # LeetCode 1. 两数之和 - 哈希表解法详解

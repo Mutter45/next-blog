@@ -4,6 +4,10 @@ date: '2025-09-25'
 excerpt: '系统整理 LeetCode 206 反转链表的迭代与递归两种写法，配思路与复杂度分析。'
 category: 'leetcode'
 tags: ['算法', '递归', '链表', '迭代']
+translations:
+  en:
+    title: 'LeetCode 206. Reverse Linked List'
+    excerpt: 'Iterative and recursive approaches, with complexity analysis.'
 ---
 
 # LeetCode 206. 反转链表 - 迭代与递归详解

@@ -4,6 +4,7 @@ export interface BlogPost {
   date: string
   excerpt: string
   content: string
+  contentLocale?: string
   category: 'leetcode' | 'typescript' | 'react' | 'nodejs' | 'general'
   tags: string[]
   readingTime: number

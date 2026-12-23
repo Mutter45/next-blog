@@ -1,89 +1,75 @@
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { BlogPost, BlogPostMeta } from './types'
+import { postSchema } from './post-schema'
+import type { BlogPost, BlogPostMeta } from './types'
+import { getReadingTime } from './reading-time'
 
 const postsDirectory = path.join(process.cwd(), 'content/posts')
-
-export async function getSortedPostsData(): Promise<BlogPostMeta[]> {
-  // 获取文件系统中的文件名
-  const fileNames = fs.readdirSync(postsDirectory)
-  const allPostsData = fileNames
-    .filter((fileName) => fileName.endsWith('.md'))
-    .map((fileName) => {
-      // 移除 ".md" 以获取文件名
-      const slug = fileName.replace(/\.md$/, '')
-
-      // 读取 markdown 文件作为字符串
-      const fullPath = path.join(postsDirectory, fileName)
-      const fileContents = fs.readFileSync(fullPath, 'utf8')
-
-      // 使用 gray-matter 解析帖子的元数据部分
-      const matterResult = matter(fileContents)
-
-      // 计算阅读时间（假设每分钟200字）- 使用更稳定的计算方式
-      const wordCount = matterResult.content.trim().split(/\s+/).length
-      const readingTime = Math.max(1, Math.round(wordCount / 200))
-
-      // 将数据与 slug 组合
-      return {
-        slug,
-        title: matterResult.data.title || '',
-        date: matterResult.data.date || '',
-        excerpt: matterResult.data.excerpt || '',
-        category: matterResult.data.category || 'general',
-        tags: matterResult.data.tags || [],
-        readingTime,
-      }
-    })
-
-  // 按日期排序帖子
-  return allPostsData.sort((a, b) => {
-    if (a.date < b.date) {
-      return 1
-    } else {
-      return -1
-    }
-  })
+export async function getAllPostSlugs(): Promise<string[]> {
+  return (await fs.readdir(postsDirectory))
+    .filter((file) => /^[a-zA-Z0-9_-]+\.md$/.test(file))
+    .map((file) => file.slice(0, -3))
 }
 
-export async function getPostData(slug: string): Promise<BlogPost> {
-  const fullPath = path.join(postsDirectory, `${slug}.md`)
-  const fileContents = fs.readFileSync(fullPath, 'utf8')
-
-  // 使用 gray-matter 解析帖子的元数据部分
-  const matterResult = matter(fileContents)
-
-  // 使用 remark 将 markdown 转换为 HTML
-  const processedContent = await remark().use(html).process(matterResult.content)
-  const contentHtml = processedContent.toString()
-
-  // 计算阅读时间 - 使用更稳定的计算方式
-  const wordCount = matterResult.content.trim().split(/\s+/).length
-  const readingTime = Math.max(1, Math.round(wordCount / 200))
-
-  // 将数据与 slug 组合
+async function readPost(slug: string, locale = 'zh') {
+  if (!/^[a-zA-Z0-9_-]+$/.test(slug)) throw new Error('Invalid post slug')
+  const source = await fs.readFile(path.join(postsDirectory, slug + '.md'), 'utf8')
+  if (!/^---\r?\n/.test(source)) throw new Error('Invalid frontmatter: ' + slug)
+  const parsed = matter(source)
+  const result = postSchema.safeParse(parsed.data)
+  if (!result.success) throw new Error('Invalid metadata for ' + slug + ': ' + result.error.message)
+  const { translations, ...meta } = result.data
+  const localized = translations?.[locale]
+  let translatedBody = localized?.content
+  if (
+    !translatedBody &&
+    localized &&
+    locale !== 'zh' &&
+    /^[a-z]{2}(?:-[A-Za-z]{2})?$/.test(locale)
+  ) {
+    try {
+      translatedBody = await fs.readFile(
+        path.join(process.cwd(), 'content/translations', locale, slug + '.md'),
+        'utf8',
+      )
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    }
+  }
+  const content = translatedBody || parsed.content
   return {
+    ...meta,
+    title: localized?.title ?? meta.title,
+    excerpt: localized?.excerpt ?? meta.excerpt,
     slug,
-    title: matterResult.data.title || '',
-    date: matterResult.data.date || '',
-    excerpt: matterResult.data.excerpt || '',
-    content: contentHtml,
-    category: matterResult.data.category || 'general',
-    tags: matterResult.data.tags || [],
-    readingTime,
+    content,
+    contentLocale: translatedBody ? locale : 'zh',
+    readingTime: getReadingTime(content),
   }
 }
 
-export function getAllPostSlugs(): string[] {
-  const fileNames = fs.readdirSync(postsDirectory)
-  return fileNames
-    .filter((fileName) => fileName.endsWith('.md'))
-    .map((fileName) => fileName.replace(/\.md$/, ''))
+export async function getSortedPostsData(locale = 'zh'): Promise<BlogPostMeta[]> {
+  const posts = await Promise.all(
+    (await getAllPostSlugs()).map(async (slug) => {
+      const { content: _content, ...meta } = await readPost(slug, locale)
+      void _content
+      return meta
+    }),
+  )
+  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
 
-export function getPostsByCategory(category: string): Promise<BlogPostMeta[]> {
-  return getSortedPostsData().then((posts) => posts.filter((post) => post.category === category))
+export async function getPostData(slug: string, locale = 'zh'): Promise<BlogPost> {
+  const post = await readPost(slug, locale)
+  // The page already renders the article title as its main heading.
+  const body = post.content.replace(/^\s*# [^\r\n]*(?:\r?\n|$)/, '')
+  const content = String(await remark().use(html).process(body))
+  return { ...post, content }
+}
+
+export async function getPostsByCategory(category: string): Promise<BlogPostMeta[]> {
+  return (await getSortedPostsData()).filter((post) => post.category === category)
 }

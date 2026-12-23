@@ -4,6 +4,10 @@ date: '2024-01-10'
 excerpt: '深入学习TypeScript的泛型约束和条件类型，掌握类型系统的高级特性，提升代码的类型安全性。'
 category: 'typescript'
 tags: ['TypeScript', '泛型', '类型系统', '高级特性']
+translations:
+  en:
+    title: 'Advanced TypeScript — Generics and Conditional Types'
+    excerpt: 'Explore generic constraints, conditional and mapped types, and reusable type utilities.'
 ---
 
 # TypeScript 高级类型：泛型约束与条件类型

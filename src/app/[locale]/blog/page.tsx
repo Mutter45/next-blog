@@ -1,15 +1,42 @@
+import { pageMetadata } from '@/lib/metadata'
 import { getSortedPostsData } from '@/lib/posts'
 import BlogListClient from './BlogListClient'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 
-export default async function BlogPage() {
-  const posts = await getSortedPostsData()
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  return pageMetadata(
+    locale,
+    '/blog',
+    locale === 'zh' ? '技术博客' : 'Tech Blog',
+    locale === 'zh' ? '技术学习与文章记录' : 'Technical notes and articles',
+  )
+}
+
+export default async function BlogPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ category?: string | string[] }>
+}) {
+  const { locale } = await params
+  const { category } = await searchParams
+  const posts = await getSortedPostsData(locale)
 
   return (
     <>
       <Header />
-      <BlogListClient posts={posts} />
+      <BlogListClient
+        key={typeof category === 'string' ? category : 'all'}
+        posts={posts}
+        initialCategory={
+          typeof category === 'string' && posts.some((post) => post.category === category)
+            ? category
+            : 'all'
+        }
+      />
       <Footer />
     </>
   )

@@ -1,45 +1,35 @@
 import { getPostData, getAllPostSlugs } from '@/lib/posts'
+import { pageMetadata } from '@/lib/metadata'
 import { notFound } from 'next/navigation'
 import BlogPostClient from './BlogPostClient'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { routing } from '@/i18n/routing'
 
-interface BlogPostPageProps {
-  params: Promise<{
-    locale: string
-    slug: string
-  }>
-}
+type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateStaticParams() {
-  const slugs = getAllPostSlugs()
-  const params = []
-
-  // 为每个 slug 和每个 locale 生成参数组合
-  for (const locale of routing.locales) {
-    for (const slug of slugs) {
-      params.push({ locale, slug })
-    }
-  }
-
-  return params
+  return (await getAllPostSlugs()).map((slug) => ({ slug }))
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { slug } = await params
+async function loadPost(slug: string, locale: string) {
+  if (!(await getAllPostSlugs()).includes(slug)) notFound()
+  return getPostData(slug, locale)
+}
 
-  try {
-    const post = await getPostData(slug)
-    return (
-      <>
-        <Header />
-        <BlogPostClient post={post} />
-        <Footer />
-      </>
-    )
-  } catch (error) {
-    console.error('Error loading post:', error)
-    notFound()
-  }
+export async function generateMetadata({ params }: Props) {
+  const { locale, slug } = await params
+  const post = await loadPost(slug, locale)
+  return pageMetadata(locale, '/blog/' + slug, post.title, post.excerpt)
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug, locale } = await params
+  const post = await loadPost(slug, locale)
+  return (
+    <>
+      <Header />
+      <BlogPostClient post={post} />
+      <Footer />
+    </>
+  )
 }

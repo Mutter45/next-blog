@@ -4,6 +4,10 @@ date: '2024-01-01'
 excerpt: '深入探讨Node.js的事件循环机制和内存管理策略，学习如何优化Node.js应用的性能。'
 category: 'nodejs'
 tags: ['Node.js', '性能优化', '事件循环', '内存管理']
+translations:
+  en:
+    title: 'Node.js Performance — Event Loop and Memory Management'
+    excerpt: 'Explore the event loop, memory management, concurrency, caching and monitoring.'
 ---
 
 # Node.js 性能优化：事件循环与内存管理
