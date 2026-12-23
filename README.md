@@ -166,3 +166,21 @@ MIT License
 ---
 
 ⭐ 如果这个项目对你有帮助，请给它一个星标！
+
+## 运行与验证
+
+使用 `.nvmrc` 中的 Node.js 22，执行 `npm ci` 安装依赖。开发时运行 `npm run dev`。
+
+执行 `npm run typecheck`、`npm run lint` 和 `npm test` 进行检查。执行 `npm run build` 后，可运行 `npm run smoke` 验证生产页面、RSS 和 SEO 路由。
+
+部署时设置 `NEXT_PUBLIC_SITE_URL` 为站点的完整域名，例如 `https://blog.example.com`。未设置时 SEO 和 RSS 使用 `http://localhost:3000`。可选的服务端变量 `GITHUB_USERNAME` 用于选择公开活动账号，`GITHUB_TOKEN` 用于提高 GitHub API 请求额度。请勿将令牌提交到仓库。
+
+提交统计仅采样最近最多 20 次公开推送的末次提交，受 GitHub Events API 的保留范围和请求额度限制。
+
+## 文章翻译
+
+在 `content/posts` 的文章 frontmatter 中添加 `translations.en.title` 和 `translations.en.excerpt`，英文正文放在 `content/translations/en/<文章 slug>.md`。也可直接设置 `translations.en.content`。缺少译文时页面显示中文原文提示。
+
+## 浏览器测试
+
+构建后执行 `npx playwright install chromium` 安装浏览器，再运行 `npm run test:e2e`。也可通过 `PLAYWRIGHT_CHROME_EXECUTABLE` 指定本机 Chrome 可执行文件。
