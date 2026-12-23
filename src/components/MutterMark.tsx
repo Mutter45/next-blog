@@ -1,0 +1,32 @@
+export default function MutterMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <svg className="mutter-sig" viewBox="100 85 660 125" fill="none">
+        <path
+          className="sig-stroke"
+          pathLength="1"
+          style={{ animationDelay: '0s' }}
+          d="M118 198 C132 146 154 96 174 96 C190 96 182 156 180 192 C200 146 232 98 250 98 C264 98 254 154 254 188 C266 188 284 164 302 146 C296 172 294 196 308 196 C324 196 344 164 356 144 C352 172 352 196 368 196 C388 196 416 142 432 104 C420 148 414 196 434 196 C454 196 482 142 498 104 C486 148 480 196 502 196 C522 196 548 176 566 156 C580 140 574 126 558 130 C540 136 532 166 544 188 C556 206 590 192 614 156 C620 146 624 138 622 154 C620 174 616 194 622 194 C632 176 654 148 678 150 C692 152 694 166 684 176"
+        />
+        <path
+          className="sig-stroke sig-thin"
+          pathLength="1"
+          style={{ animationDelay: '1.9s' }}
+          d="M684 176 C696 168 718 160 742 158"
+        />
+        <path
+          className="sig-stroke sig-bold-var"
+          pathLength="1"
+          style={{ animationDelay: '.06s' }}
+          d="M122 200 C138 148 160 100 178 100 C192 100 184 156 184 192 C202 148 234 102 252 102 C264 102 256 156 256 188"
+        />
+        <path
+          className="sig-stroke sig-quick"
+          pathLength="1"
+          style={{ animationDelay: '2s' }}
+          d="M352 140 C340 128 358 118 396 122 C476 128 566 116 650 106 C672 104 678 112 666 122"
+        />
+      </svg>
+    </span>
+  )
+}

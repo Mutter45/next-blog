@@ -1,19 +1,23 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { Activity, Rss } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 
 export default function Footer() {
   const t = useTranslations('home')
   return (
-    <footer className="text-center pb-5 text-secondary">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 1.8 }}
-      >
-        <p>{t('footer')}</p>
-      </motion.div>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-brand">
+          <Activity size={17} />
+          <span>MUTTER / DEVLOG</span>
+        </div>
+        <p>{t('footer', { year: new Date().getFullYear() })}</p>
+        <Link href="/feed.xml" className="footer-feed">
+          <Rss size={15} /> RSS
+        </Link>
+      </div>
     </footer>
   )
 }

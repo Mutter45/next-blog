@@ -3,15 +3,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Globe } from 'lucide-react'
-import { useLocale } from 'next-intl'
-import { useRouter, usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
+import { useRouter, usePathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 
 export default function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false)
-  const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
+  const locale = useLocale()
+  const t = useTranslations('nav')
 
   const languageNames = {
     zh: { name: '中文', flag: '🇨🇳' },
@@ -21,17 +22,18 @@ export default function LanguageSwitcher() {
   const currentLanguage = languageNames[locale as keyof typeof languageNames]
 
   const switchLanguage = (newLocale: string) => {
-    // 移除当前语言前缀
-    const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/'
-    // 添加新语言前缀
-    const newPath = `/${newLocale}${pathWithoutLocale}`
-    router.push(newPath)
+    router.replace(pathname + window.location.search + window.location.hash, {
+      locale: newLocale as 'zh' | 'en',
+    })
     setIsOpen(false)
   }
 
   return (
     <div className="relative">
       <motion.button
+        type="button"
+        aria-label={t('language')}
+        aria-expanded={isOpen}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}

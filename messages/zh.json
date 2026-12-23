@@ -3,8 +3,8 @@
     "home": "首页",
     "blog": "博客",
     "about": "关于",
-    "commits": "Commits",
-    "language": "EN/中文"
+    "commits": "提交记录",
+    "language": "切换语言"
   },
   "home": {
     "title": "代码与成长",
@@ -56,6 +56,19 @@
   "theme": {
     "light": "浅色主题",
     "dark": "深色主题",
-    "system": "跟随系统"
+    "system": "跟随系统",
+    "select": "选择主题"
+  },
+  "palette": {
+    "open": "打开调色盘",
+    "title": "博客配色",
+    "custom": "自定义颜色",
+    "reset": "恢复默认",
+    "lime": "青柠绿",
+    "blue": "天蓝",
+    "violet": "紫罗兰",
+    "pink": "玫瑰粉",
+    "orange": "暖橙",
+    "teal": "薄荷青"
   }
 }

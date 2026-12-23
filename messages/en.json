@@ -4,7 +4,7 @@
     "blog": "Blog",
     "about": "About",
     "commits": "Commits",
-    "language": "中文/EN"
+    "language": "Change language"
   },
   "home": {
     "title": "Code & Growth",
@@ -56,6 +56,19 @@
   "theme": {
     "light": "Light Theme",
     "dark": "Dark Theme",
-    "system": "Follow System"
+    "system": "Follow System",
+    "select": "Choose theme"
+  },
+  "palette": {
+    "open": "Open color palette",
+    "title": "Blog colors",
+    "custom": "Custom color",
+    "reset": "Reset to default",
+    "lime": "Lime",
+    "blue": "Sky blue",
+    "violet": "Violet",
+    "pink": "Rose pink",
+    "orange": "Warm orange",
+    "teal": "Mint teal"
   }
 }

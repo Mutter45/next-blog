@@ -1,11 +1,12 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Code, Github } from 'lucide-react'
-import Link from 'next/link'
+import { Github } from 'lucide-react'
+import { Link, usePathname } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeSwitcher from './ThemeSwitcher'
+import MutterMark from './MutterMark'
+import PalettePicker from './PalettePicker'
 
 interface HeaderProps {
   showBackButton?: boolean
@@ -15,61 +16,49 @@ interface HeaderProps {
 
 export default function Header({ showBackButton = false, backHref = '/', backText }: HeaderProps) {
   const t = useTranslations('nav')
-
+  const pathname = usePathname()
+  const links = [
+    { href: '/blog', label: t('blog') },
+    { href: '/about', label: t('about') },
+    { href: '/commits', label: t('commits') },
+  ]
   return (
-    <nav className="flex flex-col sm:flex-row justify-between items-center p-4 sm:p-6 gap-4 sm:gap-0">
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-2xl font-bold text-primary"
-      >
-        <Link href="/" className="flex items-center">
-          <Code className="inline-block mr-2" />
-          Mutter&apos;s Blog
-        </Link>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex flex-wrap justify-center items-center sm:justify-end gap-4 sm:gap-6"
-      >
-        {showBackButton && (
-          <Link
-            href={backHref}
-            className="text-primary hover:text-muted-foreground px-3 py-2 rounded-lg transition-all duration-200 flex items-center gap-2"
-          >
-            ← {backText || t('home')}
+    <header className="site-header">
+      <nav className="site-nav" aria-label={t('home')}>
+        <div className="brand-tools">
+          <Link href="/" className="brand-link" aria-label={`Mutter · ${t('home')}`}>
+            <MutterMark />
           </Link>
-        )}
-
-        <Link
-          href="/blog"
-          className="text-primary hover:text-secondary px-3 py-2 rounded-lg transition-all duration-200"
-        >
-          {t('blog')}
-        </Link>
-        {/* <Link
-          href="/about"
-          className="text-primary hover:text-secondary px-3 py-2 rounded-lg transition-all duration-200"
-        >
-          {t("about")}
-        </Link> */}
-
-        {/* <Link href='/commits' className="text-primary hover:text-muted-foreground px-3 py-2 rounded-lg transition-all duration-200">
-          {t('commits')}
-        </Link> */}
-        <ThemeSwitcher />
-        <LanguageSwitcher />
-        <Link
-          href="https://github.com/Mutter45"
-          className="text-primary hover:text-secondary px-3 py-2 rounded-lg transition-all duration-200"
-        >
-          <Github size={20} />
-        </Link>
-      </motion.div>
-    </nav>
+        </div>
+        <div className="nav-links">
+          {showBackButton && (
+            <Link href={backHref} className="nav-link">
+              ← {backText || t('home')}
+            </Link>
+          )}
+          {links.map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(href + '/')
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={'nav-link' + (active ? ' is-active' : '')}
+                aria-current={active ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            )
+          })}
+        </div>
+        <div className="nav-tools">
+          <PalettePicker />
+          <ThemeSwitcher />
+          <LanguageSwitcher />
+          <Link href="https://github.com/Mutter45" className="nav-icon" aria-label="GitHub">
+            <Github size={19} />
+          </Link>
+        </div>
+      </nav>
+    </header>
   )
 }
