@@ -46,10 +46,12 @@
     "activeDays": "Active Days",
     "techStack": "Tech Stack",
     "techDistribution": "Tech Stack Distribution",
-    "contributionGraph": "Contribution Graph (Last Year)",
+    "contributionGraph": "Retrieved commits over the last year",
     "recentCommits": "Recent Commits",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "sampleNote": "Sample of the head commit from up to 20 recent public pushes. Activity may be incomplete.",
+    "noData": "No data available, or the GitHub request failed."
   },
   "theme": {
     "light": "Light Theme",

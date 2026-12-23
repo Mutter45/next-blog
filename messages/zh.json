@@ -46,10 +46,12 @@
     "activeDays": "活跃天数",
     "techStack": "技术栈",
     "techDistribution": "技术栈分布",
-    "contributionGraph": "最近一年贡献图",
+    "contributionGraph": "最近一年已获取的提交",
     "recentCommits": "最近提交",
     "less": "较少",
-    "more": "更多"
+    "more": "更多",
+    "sampleNote": "统计范围为最近最多 20 次公开推送的末次提交，可能不完整。",
+    "noData": "暂无可用数据，或 GitHub 请求失败。"
   },
   "theme": {
     "light": "浅色主题",
