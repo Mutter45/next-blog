@@ -1081,3 +1081,42 @@
     transform: none;
   }
 }
+.daily-pick {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  background: linear-gradient(115deg, hsl(var(--primary) / 0.11), transparent);
+  border-radius: 1rem;
+}
+.daily-pick strong {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.daily-pick span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--primary));
+  margin-left: auto;
+  font-weight: 700;
+}
+.nav-links {
+  flex-wrap: wrap;
+}
+@media (max-width: 920px) {
+  .site-nav {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .nav-link {
+    padding-inline: 0.4rem;
+  }
+  .nav-tools {
+    margin-left: auto;
+  }
+  .nav-links {
+    gap: 0;
+  }
+}

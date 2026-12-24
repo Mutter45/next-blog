@@ -7,7 +7,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getSortedPostsData()
   const base = siteUrl()
   return routing.locales.flatMap((locale) => [
-    ...['', '/blog', '/about', '/commits'].map((path) => ({ url: base + '/' + locale + path })),
+    ...['', '/blog', '/trending', '/about', '/commits'].map((path) => ({
+      url: base + '/' + locale + path,
+    })),
     ...posts.map((post) => ({
       url: base + '/' + locale + '/blog/' + post.slug,
       lastModified: post.date,

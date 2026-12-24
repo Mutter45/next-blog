@@ -19,6 +19,7 @@ export default function Header({ showBackButton = false, backHref = '/', backTex
   const pathname = usePathname()
   const links = [
     { href: '/blog', label: t('blog') },
+    { href: '/trending', label: t('trending') },
     { href: '/about', label: t('about') },
     { href: '/commits', label: t('commits') },
   ]

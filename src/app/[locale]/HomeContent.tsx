@@ -3,12 +3,15 @@ import { ArrowRight, BookOpen, Code2, Github, Zap } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { getTrending } from '@/lib/trending'
 import TechOrbit from '@/components/TechOrbit'
 
 type Stats = { leetcode: number; articles: number; categories: number; tags: number }
 
 export default async function HomeContent({ locale, stats }: { locale: string; stats: Stats }) {
   const t = await getTranslations({ locale, namespace: 'home' })
+  const latest = (await getTrending())?.day
+  const pick = latest?.projects[0]
   const topics = [
     { key: 'leetcode', description: 'leetcodeDesc', icon: Zap, href: '/blog?category=leetcode' },
     { key: 'techLearning', description: 'techLearningDesc', icon: Code2, href: '/blog' },
@@ -57,6 +60,17 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
             ))}
           </div>
         </section>
+        {latest && pick && (
+          <Link className="daily-pick home-section" href="/trending">
+            <span>
+              {locale === 'zh' ? 'GitHub 每日推荐' : 'GitHub Daily Pick'} · {latest.date}
+            </span>
+            <strong>{pick.repo}</strong>
+            <span>
+              +{pick.growth.toLocaleString(locale)} ★ <ArrowRight size={18} />
+            </span>
+          </Link>
+        )}
         <section className="home-section stats-section">
           <div className="section-heading">
             <h2>{t('statsTitle')}</h2>

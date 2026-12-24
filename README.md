@@ -184,3 +184,9 @@ MIT License
 ## 浏览器测试
 
 构建后执行 `npx playwright install chromium` 安装浏览器，再运行 `npm run test:e2e`。也可通过 `PLAYWRIGHT_CHROME_EXECUTABLE` 指定本机 Chrome 可执行文件。
+
+## GitHub 每日推荐
+
+中英文入口为 /zh/trending 和 /en/trending。GitHub Actions 每日北京时间 09:00 触发采集，实际运行可能因排队延后。仅比较 GitHub Trending 日榜中的项目，按 stars today 降序取前 10 名。页面显示实际快照日期及北京时间。
+
+独立分支 trending-data 保存 YYYY-MM-DD.json 和 index.json。任务用 Actions 内置的仓库写权限，无需提供个人令牌。首次部署到其他仓库时需先创建该分支并修改 src/lib/trending.ts 的公开读取地址。可在 Actions → Daily GitHub Trending 中从 main 手动补跑当天任务。同日重跑保留首次成功快照，采集失败不覆盖历史。GitHub 页面结构改变时检查 scripts/trending.mjs。公开仓库长期无活动时需检查 Actions 定时任务是否仍启用。

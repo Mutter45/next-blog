@@ -2,6 +2,7 @@
   "nav": {
     "home": "首页",
     "blog": "博客",
+    "trending": "每日推荐",
     "about": "关于",
     "commits": "提交记录",
     "language": "切换语言"
