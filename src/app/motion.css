@@ -1,0 +1,230 @@
+.sig-stroke {
+  --sig-opacity: 1;
+  fill: none;
+  stroke: hsl(var(--primary));
+  stroke-width: 10.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation-name: signature-write;
+  animation-duration: 6s;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.sig-thin {
+  stroke-width: 6.09;
+  animation-name: signature-thin;
+}
+.sig-bold-var {
+  stroke-width: 12.39;
+  --sig-opacity: 0.28;
+}
+.sig-quick {
+  animation-name: signature-quick;
+}
+
+.motion-artwork::before {
+  content: '';
+  position: absolute;
+  inset: 8% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse, hsl(var(--primary) / 0.17), transparent 68%);
+  filter: blur(16px);
+  animation: art-glow 5s ease-in-out infinite alternate;
+}
+
+.ribbon-light {
+  stop-color: color-mix(in srgb, hsl(var(--primary)), white 25%);
+}
+.ribbon-base {
+  stop-color: hsl(var(--primary));
+}
+.ribbon-dark {
+  stop-color: color-mix(in srgb, hsl(var(--primary)), black 32%);
+}
+.ribbon-edge {
+  stroke: color-mix(in srgb, hsl(var(--primary)), black 32%);
+}
+.ribbon-glint {
+  stroke: white;
+  opacity: 0.5;
+}
+.ribbon-echo {
+  stroke: white;
+  opacity: 0.25;
+}
+.ribbon-spark {
+  fill: hsl(var(--primary));
+}
+.m-art-motion {
+  transform-origin: 50% 50%;
+  animation: art-float 6s ease-in-out 1.5s infinite alternate;
+}
+.ribbon-draw {
+  stroke-dasharray: 1;
+  animation: wordmark-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ribbon-sweep {
+  stroke: white;
+  opacity: 0.65;
+  stroke-dasharray: 0.035 0.965;
+  animation: ribbon-sweep 5s ease-in-out 1.5s infinite;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes wordmark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes signature-write {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: var(--sig-opacity);
+  }
+  32.5%,
+  68% {
+    stroke-dashoffset: 0;
+    opacity: var(--sig-opacity);
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  79%,
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes signature-thin {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: var(--sig-opacity);
+  }
+  7%,
+  68% {
+    stroke-dashoffset: 0;
+    opacity: var(--sig-opacity);
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  79%,
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes signature-quick {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: var(--sig-opacity);
+  }
+  8.7%,
+  68% {
+    stroke-dashoffset: 0;
+    opacity: var(--sig-opacity);
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  79%,
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes ribbon-sweep {
+  0%,
+  12% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes art-float {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+@keyframes art-glow {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes card-enter {
+  from {
+    opacity: 0.45;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-card-enter {
+      animation: card-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-stroke {
+    stroke-dashoffset: 0;
+    opacity: var(--sig-opacity);
+  }
+  .ribbon-sweep {
+    display: none;
+  }
+}

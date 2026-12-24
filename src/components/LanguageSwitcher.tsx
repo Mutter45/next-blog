@@ -37,7 +37,7 @@ export default function LanguageSwitcher() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 text-primary hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-muted"
+        className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex items-center gap-2 px-3 py-2"
       >
         <Globe size={16} />
         {/* <span>{currentLanguage?.flag}</span> */}
@@ -49,7 +49,7 @@ export default function LanguageSwitcher() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="absolute right-0 top-full mt-2 glass-card rounded-lg py-2 min-w-[120px]"
+          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-[120px] py-2"
         >
           {routing.locales.map((loc) => {
             const lang = languageNames[loc as keyof typeof languageNames]
@@ -57,7 +57,7 @@ export default function LanguageSwitcher() {
               <button
                 key={loc}
                 onClick={() => switchLanguage(loc)}
-                className="w-full px-4 py-2 text-left hover:bg-muted transition-colors flex items-center gap-2 text-primary"
+                className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex w-full items-center gap-2 px-4 py-2 text-left"
               >
                 {/* <span>{lang.flag}</span> */}
                 <span>{lang.name}</span>

@@ -1,3 +1,4 @@
+import PageMain from '@/components/PageMain'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { Link } from '@/i18n/navigation'
@@ -5,7 +6,6 @@ import { getTrending } from '@/lib/trending'
 import { pageMetadata } from '@/lib/metadata'
 import { ArrowUpRight, Star, TrendingUp } from 'lucide-react'
 import ArchivePicker from './ArchivePicker'
-import './trending.css'
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ date?: string }> }
 const title = (locale: string) => (locale === 'zh' ? 'GitHub 每日推荐' : 'GitHub Daily Picks')
@@ -27,9 +27,11 @@ export default async function Trending({ params, searchParams }: Props) {
   return (
     <>
       <Header />
-      <main className="container page-main trends">
-        <div className="trends-head">
-          <h1>{title(locale)}</h1>
+      <PageMain>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
+          <h1 className="text-[clamp(2rem,5vw,4.2rem)] leading-[1.15] font-extrabold tracking-[-.055em]">
+            {title(locale)}
+          </h1>
           {day && (
             <ArchivePicker
               dates={result.dates}
@@ -38,10 +40,10 @@ export default async function Trending({ params, searchParams }: Props) {
             />
           )}
         </div>
-        <p>{note(locale)}</p>
+        <p className="text-secondary">{note(locale)}</p>
         {day ? (
           <>
-            <div className="trends-meta">
+            <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-2.5 text-[.9rem] text-secondary [&_a]:text-primary">
               <time dateTime={day.capturedAt}>
                 {day.date} ·{' '}
                 {new Intl.DateTimeFormat('en-GB', {
@@ -58,21 +60,28 @@ export default async function Trending({ params, searchParams }: Props) {
             </div>
             <ol>
               {day.projects.map((project, i) => (
-                <li key={project.repo}>
+                <li
+                  key={project.repo}
+                  className="first:[&_a]:rounded-2xl first:[&_a]:border-0 first:[&_a]:bg-linear-[112deg,hsl(var(--primary)/.12),transparent]"
+                >
                   <a
-                    className="trend-row"
+                    className="group grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2.5 border-t border-border px-3 py-5 transition-colors hover:bg-muted/50 min-[721px]:grid-cols-[3.5rem_minmax(0,1fr)_10rem] min-[721px]:gap-7 min-[721px]:py-7 min-[721px]:px-5"
                     href={'https://github.com/' + project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="trend-rank">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-lg font-semibold text-muted-foreground min-[721px]:text-2xl in-first:text-primary">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     <div>
-                      <h2>
+                      <h2 className="text-[clamp(1.2rem,2.2vw,1.75rem)] font-bold tracking-tight wrap-anywhere group-hover:text-primary">
                         {project.repo}
-                        <ArrowUpRight size={20} />
+                        <ArrowUpRight className="ml-1.5 inline" size={20} />
                       </h2>
-                      <p>{project.description}</p>
-                      <div className="trend-facts">
+                      <p className="mt-2 mb-3.5 leading-[1.65] wrap-anywhere text-secondary">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-5 text-[.9rem] text-secondary [&_span]:flex [&_span]:items-center [&_span]:gap-2.5">
                         {project.language && <span>{project.language}</span>}
                         <span>
                           <Star size={15} />
@@ -80,13 +89,14 @@ export default async function Trending({ params, searchParams }: Props) {
                         </span>
                       </div>
                     </div>
-                    <div className="trend-growth">
-                      <strong>
-                        <TrendingUp />+{fmt.format(project.growth)}
+                    <div className="text-sm text-secondary max-[721px]:col-start-2 min-[721px]:text-right">
+                      <strong className="inline-flex flex-wrap items-center justify-end gap-2.5 align-middle text-lg text-primary tabular-nums max-[721px]:mr-2.5 min-[721px]:flex min-[721px]:text-[1.6rem]">
+                        <TrendingUp className="max-[721px]:w-[18px]" />+{fmt.format(project.growth)}
                       </strong>
                       {zh ? '当日新增 Star' : 'Stars gained'}
-                      <div>
+                      <div className="mt-3.5 h-1 bg-border">
                         <div
+                          className="h-full bg-primary"
                           style={{
                             width:
                               (project.growth / Math.max(1, day.projects[0].growth)) * 100 + '%',
@@ -100,7 +110,7 @@ export default async function Trending({ params, searchParams }: Props) {
             </ol>
           </>
         ) : (
-          <div className="trends-meta">
+          <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-2.5 text-[.9rem] text-secondary [&_a]:text-primary">
             <p>
               {result
                 ? zh
@@ -114,7 +124,7 @@ export default async function Trending({ params, searchParams }: Props) {
             <a href="https://github.com/trending?since=daily">GitHub Trending ↗</a>
           </div>
         )}
-      </main>
+      </PageMain>
       <Footer />
     </>
   )

@@ -74,7 +74,7 @@ export default function ThemeSwitcher() {
   return (
     <div
       ref={root}
-      className="theme-picker"
+      className="relative"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
       }}
@@ -103,29 +103,34 @@ export default function ThemeSwitcher() {
       <button
         ref={trigger}
         type="button"
-        className="theme-trigger"
+        className="group rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex min-h-[38px] items-center gap-1 px-2.5 py-2 max-[351px]:px-1"
         aria-label={t('select')}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
         <Icon size={18} />
-        <ChevronDown size={13} className={open ? 'chevron-open' : ''} />
+        <ChevronDown size={13} className="transition-transform group-aria-expanded:rotate-180" />
       </button>
       {open && (
-        <div ref={menu} className="theme-menu" role="menu" aria-label={t('select')}>
+        <div
+          ref={menu}
+          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-[172px] p-1.5"
+          role="menu"
+          aria-label={t('select')}
+        >
           {themes.map(({ value, icon: OptionIcon }) => (
             <button
               key={value}
               type="button"
               role="menuitemradio"
               aria-checked={theme === value}
-              className="theme-option"
+              className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex w-full items-center gap-2.5 whitespace-nowrap px-3 py-2.5 text-left aria-checked:bg-muted aria-checked:text-foreground"
               onClick={() => selectTheme(value)}
             >
               <OptionIcon size={17} />
               <span>{t(value)}</span>
-              {theme === value && <Check size={16} className="theme-check" />}
+              {theme === value && <Check size={16} className="ml-auto text-primary" />}
             </button>
           ))}
         </div>

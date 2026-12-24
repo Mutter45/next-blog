@@ -1,3 +1,4 @@
+import PageMain from '@/components/PageMain'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { pageMetadata } from '@/lib/metadata'
@@ -18,13 +19,13 @@ export default async function AboutPage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className="container mx-auto px-4 py-12 max-w-3xl">
+      <PageMain spacing="compact">
         <h1 className="text-4xl font-bold mb-6">{t('title')}</h1>
         <p className="text-secondary mb-6">{t('description')}</p>
         <Link href="/blog" className="underline">
           {t('read')}
         </Link>
-      </main>
+      </PageMain>
       <Footer />
     </>
   )

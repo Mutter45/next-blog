@@ -3,8 +3,15 @@ const curve =
 
 export default function TechOrbit() {
   return (
-    <div className="motion-artwork" aria-hidden="true">
-      <svg viewBox="0 0 480 350" fill="none">
+    <div
+      className="motion-artwork relative isolate min-w-0 perspective-[900px] max-[641px]:mx-auto max-[641px]:w-full max-[641px]:max-w-[310px]"
+      aria-hidden="true"
+    >
+      <svg
+        className="block max-h-[350px] w-full overflow-visible"
+        viewBox="0 0 480 350"
+        fill="none"
+      >
         <defs>
           <linearGradient
             id="m-ribbon-ink"

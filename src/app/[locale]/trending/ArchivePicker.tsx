@@ -13,10 +13,14 @@ export default function ArchivePicker({
 }) {
   const router = useRouter()
   return (
-    <label className="archive-picker">
+    <label className="flex flex-wrap items-center gap-2.5 text-secondary">
       <CalendarDays size={17} />
       {label}
-      <select value={date} onChange={(e) => router.push('/trending?date=' + e.target.value)}>
+      <select
+        className="cursor-pointer rounded-lg bg-card p-2.5 text-foreground"
+        value={date}
+        onChange={(e) => router.push('/trending?date=' + e.target.value)}
+      >
         {dates.map((d) => (
           <option key={d}>{d}</option>
         ))}
