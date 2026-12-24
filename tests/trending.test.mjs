@@ -1,0 +1,37 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { rank, archive } from '../scripts/trending.mjs'
+
+const card = (name, growth) =>
+  `<article><h2><a href="/org/${name}">repo</a></h2><p>A &amp; B</p><a href="/org/${name}/stargazers">4,000</a><span>${growth} stars today</span></article>`
+test('sorts daily growth, decodes descriptions and rejects partial results', () => {
+  const list = rank(card('a', 50) + card('b', '1,234'))
+  assert.deepEqual(list[0], {
+    repo: 'org/b',
+    growth: 1234,
+    stars: 4000,
+    language: '',
+    description: 'A & B',
+  })
+  assert.throws(() => rank(card('a', 5) + '<article></article>'))
+})
+test('Shanghai day rolls over, retries keep prior snapshots intact', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'trend-test-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const first = new Date('2026-01-01T15:59Z'),
+    second = new Date('2026-01-01T16:00Z')
+  const capture = (date, growth) =>
+    archive(dir, date, async () => new Response(card('test', growth)))
+  const read = (name) => JSON.parse(readFileSync(join(dir, name + '.json'), 'utf8'))
+  await capture(first, 10)
+  await capture(first, 30)
+  await assert.rejects(archive(dir, second, async () => new Response('no data')))
+  assert.equal(read('index').latest.projects[0].growth, 10)
+  await capture(second, 20)
+  assert.deepEqual(read('index').dates, ['2026-01-02', '2026-01-01'])
+  assert.equal(read('2026-01-01').projects[0].growth, 10)
+  assert.equal(read('index').latest.projects[0].growth, 20)
+})

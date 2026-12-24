@@ -22,7 +22,7 @@
     "lint-staged": "lint-staged",
     "commitlint": "commitlint",
     "release": "standard-version",
-    "test": "node --experimental-strip-types --test tests/reading-time.test.mjs tests/activity.test.mjs tests/post-schema.test.mjs",
+    "test": "node --experimental-strip-types --test tests/reading-time.test.mjs tests/activity.test.mjs tests/post-schema.test.mjs tests/trending.test.mjs",
     "typecheck": "tsc --noEmit",
     "smoke": "node tests/smoke.mjs",
     "test:e2e": "playwright test"
