@@ -63,13 +63,16 @@ export default async function Trending({ params, searchParams }: Props) {
           )}
         </div>
         <p className="text-secondary">{note(locale)}</p>
-        <nav aria-label={zh ? '榜单类型' : 'Rankings'} className="mt-6 flex flex-wrap gap-2">
+        <nav
+          aria-label={zh ? '榜单类型' : 'Rankings'}
+          className="mt-6 inline-flex gap-1 rounded-2xl bg-muted/55 p-1"
+        >
           {['all', 'ai'].map((key) => (
             <Link
               key={key}
               href={'/trending' + query + (key === 'ai' ? (query ? '&' : '?') + 'tab=ai' : '')}
               aria-current={ai === (key === 'ai') ? 'page' : undefined}
-              className="rounded-xl bg-muted px-5 py-2 font-semibold aria-[current=page]:bg-brand aria-[current=page]:text-ink"
+              className="rounded-xl px-5 py-2 font-semibold text-secondary transition-colors hover:text-foreground aria-[current=page]:bg-primary/15 aria-[current=page]:text-primary"
             >
               {key === 'ai' ? (zh ? 'AI 热门' : 'AI picks') : zh ? '综合热榜' : 'Overall'}
             </Link>
@@ -105,22 +108,22 @@ export default async function Trending({ params, searchParams }: Props) {
             {!list.length && (
               <p className="py-8">{zh ? '该期暂无 AI 榜单' : 'No AI chart for this date'}</p>
             )}
-            <ol>
+            <ol className="space-y-4">
               {list.map((project, i) => {
                 const old = prev?.findIndex((p) => p.repo === project.repo) ?? -1
                 const delta = prev && old >= 0 ? project.growth - prev[old].growth : 0
                 return (
                   <li
                     key={project.repo}
-                    className="first:[&_a]:rounded-2xl first:[&_a]:border-0 first:[&_a]:bg-linear-[112deg,hsl(var(--primary)/.12),transparent]"
+                    className="first:[&_a]:bg-linear-[115deg,hsl(var(--primary)/.105),hsl(var(--card))_75%] first:[&_a>span]:text-primary"
                   >
                     <a
-                      className="group grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2.5 border-t border-border px-3 py-5 transition-colors hover:bg-muted/50 min-[721px]:grid-cols-[3.5rem_minmax(0,1fr)_10rem] min-[721px]:gap-7 min-[721px]:py-7 min-[721px]:px-5"
+                      className="group grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2.5 rounded-2xl bg-card/75 px-3 py-5 transition-shadow hover:ring-1 hover:ring-primary/25 focus-visible:ring-2 focus-visible:ring-primary min-[721px]:grid-cols-[3.5rem_minmax(0,1fr)_10rem] min-[721px]:gap-7 min-[721px]:py-7 min-[721px]:px-5"
                       href={'https://github.com/' + project.repo}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span className="font-mono text-lg font-semibold text-muted-foreground min-[721px]:text-2xl in-first:text-primary">
+                      <span className="font-mono text-lg font-semibold text-secondary min-[721px]:text-2xl">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <div>
@@ -191,9 +194,9 @@ export default async function Trending({ params, searchParams }: Props) {
                                 ' ★'}
                           </p>
                         )}
-                        <div className="mt-3.5 h-1 bg-border">
+                        <div className="mt-3 h-1 overflow-hidden rounded-full bg-foreground/8">
                           <div
-                            className="h-full bg-primary"
+                            className="h-full rounded-full bg-linear-to-r from-primary/40 to-primary"
                             style={{
                               width: (project.growth / Math.max(1, list[0].growth)) * 100 + '%',
                             }}
