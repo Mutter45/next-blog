@@ -9,7 +9,10 @@
       "language": "TypeScript",
       "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
       "summary": "跨设备管理多组 AI 助手，复用已有订阅。",
-      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。"
+      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。",
+      "highlights": "用本地或远程机器执行任务，能从 Slack 或手机向不同助手发出请求。",
+      "audience": "需要同时跟进多项编码任务的开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "NVIDIA/NOCA",
@@ -18,7 +21,10 @@
       "language": "Python",
       "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
       "summary": "在隔离机器上操作桌面、浏览器和终端的智能体。",
-      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。"
+      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。",
+      "highlights": "一个终端可管理多个隔离桌面，让智能体在浏览器、桌面应用和命令行间切换。",
+      "audience": "研究计算机操作智能体和执行环境隔离的团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -27,7 +33,10 @@
       "language": "Python",
       "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
       "summary": "为 AI 开发工具提供跨平台界面设计技能。",
-      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。"
+      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。",
+      "highlights": "通过多路并行检索组合界面风格和设计建议，覆盖不同前端框架。",
+      "audience": "希望统一跨端视觉规范的前端工程师和设计师。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "pingdotgg/t3code",
@@ -36,7 +45,10 @@
       "language": "TypeScript",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone",
       "summary": "通过电脑或手机控制 Claude Code 和 Codex 等编程助手。",
-      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。"
+      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。",
+      "highlights": "编程助手在自己的机器上运行，桌面端发起的会话可以在手机上继续审批。",
+      "audience": "需要跨设备管理编程助手的个人开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "kalil0321/reverse-api-engineer",
@@ -45,7 +57,10 @@
       "language": "Python",
       "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
       "summary": "面向 AI 编程工具的类型化 API 客户端生成项目。",
-      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。"
+      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。",
+      "highlights": "从浏览器记录的 HAR 文件整理请求结构，生成带类型的客户端。",
+      "audience": "维护自有系统接口契约的前后端团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "google-gemini/demolab",
@@ -54,7 +69,10 @@
       "language": "JavaScript",
       "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
       "summary": "收录 Gemini 演示使用的技能、提示词和脚本。",
-      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。"
+      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。",
+      "highlights": "把设计方向与操作流程封装成可复用的技能，按任务引入提示。",
+      "audience": "制作交互演示和前端原型的开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "hacksider/Deep-Live-Cam",
@@ -63,7 +81,10 @@
       "language": "Python",
       "description": "real time face swap and one-click video deepfake with only a single image",
       "summary": "以单张图片为输入的实时视频人脸合成项目。",
-      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。"
+      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。",
+      "highlights": "以单张参考图作为输入，支持实时视频人脸合成。",
+      "audience": "研究合成媒体识别或使用授权素材的创作者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "alibaba/open-code-review",
@@ -72,7 +93,10 @@
       "language": "Go",
       "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
       "summary": "把固定规则和大模型结合起来，给出逐行代码审查意见。",
-      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。"
+      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。",
+      "highlights": "命令行工具将静态规则检查与大模型审查结合，反馈定位到代码行。",
+      "audience": "希望将代码审查纳入持续集成的研发团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "anthropics/sandbox-runtime",
@@ -81,7 +105,10 @@
       "language": "TypeScript",
       "description": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
       "summary": "在操作系统层限制进程的文件和网络访问。",
-      "reason": "需要轻量隔离时，可以比较它与容器方案的权限边界。"
+      "reason": "需要轻量隔离时，可以比较它与容器方案的权限边界。",
+      "highlights": "分别调用 macOS 的 sandbox-exec 和 Linux 的 bubblewrap，结合代理过滤网络请求。",
+      "audience": "需要限制本地智能体或 MCP 服务权限的开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "earendil-works/pi",
@@ -90,7 +117,10 @@
       "language": "TypeScript",
       "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
       "summary": "提供统一模型接口、智能体循环和终端编程工具。",
-      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。"
+      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。",
+      "highlights": "通过扩展和技能定制轻量智能体，按工作流程组合终端能力。",
+      "audience": "打算自定义编码助手的工具开发者。",
+      "analysisModel": "Codex"
     }
   ],
   "ai": [
@@ -101,7 +131,10 @@
       "language": "TypeScript",
       "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
       "summary": "跨设备管理多组 AI 助手，复用已有订阅。",
-      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。"
+      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。",
+      "highlights": "用本地或远程机器执行任务，能从 Slack 或手机向不同助手发出请求。",
+      "audience": "需要同时跟进多项编码任务的开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "NVIDIA/NOCA",
@@ -110,7 +143,10 @@
       "language": "Python",
       "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
       "summary": "在隔离机器上操作桌面、浏览器和终端的智能体。",
-      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。"
+      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。",
+      "highlights": "一个终端可管理多个隔离桌面，让智能体在浏览器、桌面应用和命令行间切换。",
+      "audience": "研究计算机操作智能体和执行环境隔离的团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -119,7 +155,10 @@
       "language": "Python",
       "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
       "summary": "为 AI 开发工具提供跨平台界面设计技能。",
-      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。"
+      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。",
+      "highlights": "通过多路并行检索组合界面风格和设计建议，覆盖不同前端框架。",
+      "audience": "希望统一跨端视觉规范的前端工程师和设计师。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "pingdotgg/t3code",
@@ -128,7 +167,10 @@
       "language": "TypeScript",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone",
       "summary": "通过电脑或手机控制 Claude Code 和 Codex 等编程助手。",
-      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。"
+      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。",
+      "highlights": "编程助手在自己的机器上运行，桌面端发起的会话可以在手机上继续审批。",
+      "audience": "需要跨设备管理编程助手的个人开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "kalil0321/reverse-api-engineer",
@@ -137,7 +179,10 @@
       "language": "Python",
       "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
       "summary": "面向 AI 编程工具的类型化 API 客户端生成项目。",
-      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。"
+      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。",
+      "highlights": "从浏览器记录的 HAR 文件整理请求结构，生成带类型的客户端。",
+      "audience": "维护自有系统接口契约的前后端团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "google-gemini/demolab",
@@ -146,7 +191,10 @@
       "language": "JavaScript",
       "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
       "summary": "收录 Gemini 演示使用的技能、提示词和脚本。",
-      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。"
+      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。",
+      "highlights": "把设计方向与操作流程封装成可复用的技能，按任务引入提示。",
+      "audience": "制作交互演示和前端原型的开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "hacksider/Deep-Live-Cam",
@@ -155,7 +203,10 @@
       "language": "Python",
       "description": "real time face swap and one-click video deepfake with only a single image",
       "summary": "以单张图片为输入的实时视频人脸合成项目。",
-      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。"
+      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。",
+      "highlights": "以单张参考图作为输入，支持实时视频人脸合成。",
+      "audience": "研究合成媒体识别或使用授权素材的创作者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "alibaba/open-code-review",
@@ -164,7 +215,10 @@
       "language": "Go",
       "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
       "summary": "把固定规则和大模型结合起来，给出逐行代码审查意见。",
-      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。"
+      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。",
+      "highlights": "命令行工具将静态规则检查与大模型审查结合，反馈定位到代码行。",
+      "audience": "希望将代码审查纳入持续集成的研发团队。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "earendil-works/pi",
@@ -173,7 +227,10 @@
       "language": "TypeScript",
       "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
       "summary": "提供统一模型接口、智能体循环和终端编程工具。",
-      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。"
+      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。",
+      "highlights": "通过扩展和技能定制轻量智能体，按工作流程组合终端能力。",
+      "audience": "打算自定义编码助手的工具开发者。",
+      "analysisModel": "Codex"
     },
     {
       "repo": "anthropics/skills",
@@ -182,7 +239,10 @@
       "language": "Python",
       "description": "Public repository for Agent Skills",
       "summary": "公开的智能体技能示例库。",
-      "reason": "准备编写自己的技能时，可先比较示例的目录结构和使用说明。"
+      "reason": "准备编写自己的技能时，可先比较示例的目录结构和使用说明。",
+      "highlights": "用独立目录组织技能说明、脚本与资源，让 Claude 按任务加载。",
+      "audience": "需要将重复工作写成可复用技能的团队。",
+      "analysisModel": "Codex"
     }
   ]
 }
