@@ -25,7 +25,8 @@
     "test": "node --experimental-strip-types --test tests/reading-time.test.mjs tests/activity.test.mjs tests/post-schema.test.mjs tests/trending.test.mjs",
     "typecheck": "tsc --noEmit",
     "smoke": "node tests/smoke.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:warnings": "eslint --max-warnings=0 && node scripts/check-warnings.mjs"
   },
   "dependencies": {
     "date-fns": "^4.1.0",
@@ -45,6 +46,7 @@
     "@commitlint/config-conventional": "^19.8.1",
     "@eslint/eslintrc": "^3",
     "@playwright/test": "^1.66.1",
+    "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -62,8 +64,9 @@
     "typescript": "^5"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
+      "eslint --fix --max-warnings=0",
+      "node scripts/check-warnings.mjs --fix",
       "prettier --write"
     ],
     "*.{json,md,css,scss}": [
