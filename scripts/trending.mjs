@@ -1,3 +1,4 @@
+import { isAI, recommend } from './recommend.mjs'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -17,7 +18,7 @@ function plain(value = '') {
     .trim()
 }
 
-export function rank(html) {
+export function rank(html, limit = 10) {
   const projects = []
   for (const [card] of html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)) {
     const repo = card.match(/<h2\b[^>]*>[\s\S]*?href="\/([\w.-]+\/[\w.-]+)"/)?.[1]
@@ -34,7 +35,7 @@ export function rank(html) {
     })
   }
   if (!projects.length) throw Error('No GitHub Trending projects')
-  return projects.sort((a, b) => b.growth - a.growth).slice(0, 10)
+  return projects.sort((a, b) => b.growth - a.growth).slice(0, limit)
 }
 
 export function shanghaiDate(now) {
@@ -50,10 +51,13 @@ export async function archive(dir, now = new Date(), request = fetch) {
       signal: AbortSignal.timeout(30000),
     })
     if (!response.ok) throw Error('GitHub Trending HTTP ' + response.status)
-    const projects = rank(await response.text())
+    const all = rank(await response.text(), Infinity)
+    const projects = all.slice(0, 10)
+    const ai = all.filter(isAI).slice(0, 10)
+    await recommend([...new Set([...projects, ...ai])], request)
     writeFileSync(
       file,
-      JSON.stringify({ date, capturedAt: now.toISOString(), projects }, null, 2) + '\n',
+      JSON.stringify({ date, capturedAt: now.toISOString(), projects, ai }, null, 2) + '\n',
       { flag: 'wx' },
     )
   }

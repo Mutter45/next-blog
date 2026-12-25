@@ -35,3 +35,39 @@ test('Shanghai day rolls over, retries keep prior snapshots intact', async (t) =
   assert.equal(read('2026-01-01').projects[0].growth, 10)
   assert.equal(read('index').latest.projects[0].growth, 20)
 })
+
+test('AI chart considers projects outside the general top ten', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'trend-test-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const html =
+    Array.from({ length: 10 }, (_, i) => card('web' + i, 100 - i)).join('') + card('llm', 5)
+  await archive(dir, new Date('2026-12-25T01:00Z'), async () => new Response(html))
+  const { latest } = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'))
+  assert.equal(latest.projects.length, 10)
+  assert.deepEqual(
+    latest.ai.map((p) => p.repo),
+    ['org/llm'],
+  )
+  assert.match(latest.ai[0].reason, /Star/)
+})
+
+test('Chinese recommendations survive model outages', async () => {
+  const { recommend } = await import('../scripts/recommend.mjs')
+  const config = {
+    TRENDING_AI_URL: 'https://example.invalid',
+    TRENDING_AI_KEY: 'test',
+    TRENDING_AI_MODEL: 'test',
+  }
+  const project = rank(card('demo', 10))[0]
+  await recommend([project], async () => new Response('', { status: 503 }), config)
+  assert.match(project.reason, /日榜新增/)
+  const content = JSON.stringify({
+    items: [{ repo: project.repo, summary: '示例项目', reason: '便于学习' }],
+  })
+  await recommend(
+    [project],
+    async () => Response.json({ choices: [{ message: { content } }] }),
+    config,
+  )
+  assert.equal(project.reason, '便于学习')
+})

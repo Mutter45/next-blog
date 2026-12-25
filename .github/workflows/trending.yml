@@ -2,6 +2,8 @@ name: Daily GitHub Trending
 on:
   schedule:
     - cron: '0 1 * * *' # 09:00 Asia/Shanghai
+    - cron: '17,47 1,2 * * *' # missed-run recovery
+    - cron: '23 4,9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,8 +23,21 @@ jobs:
           ref: trending-data
           path: archive
       - name: Capture daily ranking
+        env:
+          TRENDING_AI_URL: ${{ vars.TRENDING_AI_URL }}
+          TRENDING_AI_MODEL: ${{ vars.TRENDING_AI_MODEL }}
+          TRENDING_AI_KEY: ${{ secrets.TRENDING_AI_KEY }}
         run: |
-          node scripts/trending.mjs archive || { sleep 30; node scripts/trending.mjs archive; } || { sleep 90; node scripts/trending.mjs archive; }
+          export TZ=Asia/Shanghai
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date +%H)" < 09 ]]; then exit 0; fi
+          target=archive
+          if [[ -f "archive/$(date +%F).json" ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then exit 0; fi
+            echo "Snapshot exists. Validating live data without replacing it."
+            target=$(mktemp -d)
+          fi
+          node scripts/trending.mjs "$target" || { sleep 30; node scripts/trending.mjs "$target"; } || { sleep 90; node scripts/trending.mjs "$target"; }
+          node -e 'const {latest}=JSON.parse(require("node:fs").readFileSync(process.argv[1])); console.log("Overall:",latest.projects.length,"AI:",latest.ai.length); if (!latest.projects.length || !latest.ai.every(p=>p.reason)) process.exit(1)' "$target/index.json"
       - name: Save immutable snapshot
         working-directory: archive
         run: |
