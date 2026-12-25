@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-25",
+  "capturedAt": "2026-12-25T02:27:39.962Z",
+  "projects": [
+    {
+      "repo": "stablyai/orca",
+      "growth": 3035,
+      "stars": 211053,
+      "language": "TypeScript",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "summary": "跨设备管理多组 AI 助手，复用已有订阅。",
+      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。"
+    },
+    {
+      "repo": "NVIDIA/NOCA",
+      "growth": 1669,
+      "stars": 12377,
+      "language": "Python",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "summary": "在隔离机器上操作桌面、浏览器和终端的智能体。",
+      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "growth": 1251,
+      "stars": 170187,
+      "language": "Python",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "summary": "为 AI 开发工具提供跨平台界面设计技能。",
+      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。"
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "growth": 1051,
+      "stars": 111087,
+      "language": "TypeScript",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "summary": "通过电脑或手机控制 Claude Code 和 Codex 等编程助手。",
+      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。"
+    },
+    {
+      "repo": "kalil0321/reverse-api-engineer",
+      "growth": 986,
+      "stars": 10132,
+      "language": "Python",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "summary": "面向 AI 编程工具的类型化 API 客户端生成项目。",
+      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。"
+    },
+    {
+      "repo": "google-gemini/demolab",
+      "growth": 560,
+      "stars": 9460,
+      "language": "JavaScript",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "summary": "收录 Gemini 演示使用的技能、提示词和脚本。",
+      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。"
+    },
+    {
+      "repo": "hacksider/Deep-Live-Cam",
+      "growth": 450,
+      "stars": 101980,
+      "language": "Python",
+      "description": "real time face swap and one-click video deepfake with only a single image",
+      "summary": "以单张图片为输入的实时视频人脸合成项目。",
+      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。"
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "growth": 444,
+      "stars": 60884,
+      "language": "Go",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "summary": "把固定规则和大模型结合起来，给出逐行代码审查意见。",
+      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。"
+    },
+    {
+      "repo": "anthropics/sandbox-runtime",
+      "growth": 435,
+      "stars": 8405,
+      "language": "TypeScript",
+      "description": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
+      "summary": "在操作系统层限制进程的文件和网络访问。",
+      "reason": "需要轻量隔离时，可以比较它与容器方案的权限边界。"
+    },
+    {
+      "repo": "earendil-works/pi",
+      "growth": 422,
+      "stars": 129427,
+      "language": "TypeScript",
+      "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "summary": "提供统一模型接口、智能体循环和终端编程工具。",
+      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。"
+    }
+  ],
+  "ai": [
+    {
+      "repo": "stablyai/orca",
+      "growth": 3035,
+      "stars": 211053,
+      "language": "TypeScript",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "summary": "跨设备管理多组 AI 助手，复用已有订阅。",
+      "reason": "想同时运行多个编码助手时，可以比较桌面端和远程运行环境的任务分配方式。"
+    },
+    {
+      "repo": "NVIDIA/NOCA",
+      "growth": 1669,
+      "stars": 12377,
+      "language": "Python",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "summary": "在隔离机器上操作桌面、浏览器和终端的智能体。",
+      "reason": "适合研究一个任务如何跨越图形界面和命令行，同时隔离执行环境。"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "growth": 1251,
+      "stars": 170187,
+      "language": "Python",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "summary": "为 AI 开发工具提供跨平台界面设计技能。",
+      "reason": "可以挑同一个页面对比不同设计方案，检查排版、配色和交互是否一致。"
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "growth": 1051,
+      "stars": 111087,
+      "language": "TypeScript",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "summary": "通过电脑或手机控制 Claude Code 和 Codex 等编程助手。",
+      "reason": "适合在离开工位后查看编码任务，重点体验跨设备操作流程。"
+    },
+    {
+      "repo": "kalil0321/reverse-api-engineer",
+      "growth": 986,
+      "stars": 10132,
+      "language": "Python",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "summary": "面向 AI 编程工具的类型化 API 客户端生成项目。",
+      "reason": "维护自有网站时，可关注它如何表达接口参数和返回类型。"
+    },
+    {
+      "repo": "google-gemini/demolab",
+      "growth": 560,
+      "stars": 9460,
+      "language": "JavaScript",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "summary": "收录 Gemini 演示使用的技能、提示词和脚本。",
+      "reason": "复现实例时可以逐项调整提示词，观察脚本和模型各自承担的工作。"
+    },
+    {
+      "repo": "hacksider/Deep-Live-Cam",
+      "growth": 450,
+      "stars": 101980,
+      "language": "Python",
+      "description": "real time face swap and one-click video deepfake with only a single image",
+      "summary": "以单张图片为输入的实时视频人脸合成项目。",
+      "reason": "适合了解实时视频合成的局限和辨识风险，使用素材前请获得本人授权。"
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "growth": 444,
+      "stars": 60884,
+      "language": "Go",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "summary": "把固定规则和大模型结合起来，给出逐行代码审查意见。",
+      "reason": "可以对照团队已有的静态检查结果，评估模型补充的建议是否有用。"
+    },
+    {
+      "repo": "earendil-works/pi",
+      "growth": 422,
+      "stars": 129427,
+      "language": "TypeScript",
+      "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "summary": "提供统一模型接口、智能体循环和终端编程工具。",
+      "reason": "适合从命令行入口追踪一次模型调用，理解不同模块如何协作。"
+    },
+    {
+      "repo": "anthropics/skills",
+      "growth": 414,
+      "stars": 211927,
+      "language": "Python",
+      "description": "Public repository for Agent Skills",
+      "summary": "公开的智能体技能示例库。",
+      "reason": "准备编写自己的技能时，可先比较示例的目录结构和使用说明。"
+    }
+  ]
+}
