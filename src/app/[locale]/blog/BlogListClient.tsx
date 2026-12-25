@@ -108,8 +108,7 @@ export default function BlogListClient({ posts, initialCategory = 'all' }: BlogL
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="min-w-0 rounded-2xl bg-panel p-6 shadow-panel transition-shadow duration-200 hover:shadow-lift sm:p-8"
+              className="flex min-w-0 flex-col rounded-2xl bg-panel p-6 shadow-panel transition-shadow duration-200 hover:shadow-lift sm:p-8"
             >
               {/* 分类标签 */}
               <div className="flex items-center gap-2 mb-4">
@@ -166,7 +165,7 @@ export default function BlogListClient({ posts, initialCategory = 'all' }: BlogL
               {/* 阅读更多按钮 */}
               <Link
                 href={`/blog/${post.slug}`}
-                className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-200"
+                className="mt-auto w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-all duration-200"
               >
                 {t('readMore')}
                 <ArrowRight size={16} />
