@@ -1,6 +1,6 @@
 import MotionProvider from '@/components/MotionProvider'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -34,7 +34,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
-  setRequestLocale(locale)
 
   // 获取消息
   const messages = await getMessages()
