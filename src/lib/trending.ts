@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
 const project = z.object({
+  highlights: z.string().optional(),
+  audience: z.string().optional(),
+  analysisModel: z.string().optional(),
   summary: z.string().optional(),
   reason: z.string().optional(),
   repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/),

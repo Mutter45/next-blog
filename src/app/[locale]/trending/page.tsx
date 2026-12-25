@@ -128,10 +128,28 @@ export default async function Trending({ params, searchParams }: Props) {
                           <ArrowUpRight className="ml-1.5 inline" size={20} />
                         </h2>
                         <p className="mt-2 mb-3.5 leading-[1.65] wrap-anywhere text-secondary">
+                          {zh && project.highlights && (
+                            <b className="text-foreground">项目用途 · </b>
+                          )}
                           {(zh && project.summary) || project.description}
                         </p>
+                        {zh && project.highlights && project.audience && (
+                          <div className="mb-3 space-y-2 leading-relaxed wrap-anywhere">
+                            <p>
+                              <b>技术亮点 · </b>
+                              {project.highlights}
+                            </p>
+                            <p>
+                              <b>适用人群 · </b>
+                              {project.audience}
+                            </p>
+                            <small className="text-secondary">
+                              README 解读 · {project.analysisModel}
+                            </small>
+                          </div>
+                        )}
                         {zh && (
-                          <p className="mb-4 leading-relaxed">
+                          <p className="mb-4 leading-relaxed wrap-anywhere">
                             <b className="text-primary">推荐理由 · </b>
                             {project.reason ||
                               '当日新增 ' +
