@@ -190,3 +190,9 @@ MIT License
 中英文入口为 /zh/trending 和 /en/trending。GitHub Actions 每日北京时间 09:00 触发采集，实际运行可能因排队延后。仅比较 GitHub Trending 日榜中的项目，按 stars today 降序取前 10 名。页面显示实际快照日期及北京时间。
 
 独立分支 trending-data 保存 YYYY-MM-DD.json 和 index.json。任务用 Actions 内置的仓库写权限，无需提供个人令牌。首次部署到其他仓库时需先创建该分支并修改 src/lib/trending.ts 的公开读取地址。可在 Actions → Daily GitHub Trending 中从 main 手动补跑当天任务。同日重跑保留首次成功快照，采集失败不覆盖历史。GitHub 页面结构改变时检查 scripts/trending.mjs。公开仓库长期无活动时需检查 Actions 定时任务是否仍启用。
+
+### 定时补偿与 AI 榜
+
+北京时间 09:00 主任务，09:17、09:47、10:17、10:47、12:23、17:23 补跑检查。同一天已有快照时跳过。Actions 调度可能延迟，页面以采集时间为准。AI 榜从完整日榜的名称和简介按关键词筛选，独立取前十。排名和新增 Star 的变化均与上一期同榜比较。旧快照未保存 AI 数据，无法完整还原。
+
+可在 GitHub Actions 仓库 Variables 中配置 TRENDING_AI_URL（可信 HTTPS Chat Completions 完整地址）、TRENDING_AI_MODEL，在 Secrets 中配置 TRENDING_AI_KEY。仅向该服务发送公开项目名和描述。未配置或请求失败时沿用内置中文介绍，其他项目展示原简介和按 Star 数据生成的推荐理由。

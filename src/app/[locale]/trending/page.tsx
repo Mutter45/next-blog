@@ -7,7 +7,10 @@ import { pageMetadata } from '@/lib/metadata'
 import { ArrowUpRight, Star, TrendingUp } from 'lucide-react'
 import ArchivePicker from './ArchivePicker'
 
-type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ date?: string }> }
+type Props = {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ date?: string; tab?: string }>
+}
 const title = (locale: string) => (locale === 'zh' ? 'GitHub 每日推荐' : 'GitHub Daily Picks')
 const note = (locale: string) =>
   locale === 'zh'
@@ -20,9 +23,26 @@ export async function generateMetadata({ params }: Props) {
 export default async function Trending({ params, searchParams }: Props) {
   const { locale } = await params
   const zh = locale === 'zh'
-  const { date } = await searchParams
+  const { date, tab } = await searchParams
+  const ai = tab === 'ai'
   const result = await getTrending(date)
   const day = result?.day
+  const list = ai ? (day?.ai ?? []) : (day?.projects ?? [])
+  const prev = ai ? result?.previous?.ai : result?.previous?.projects
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
+  const historical = day && day.date !== result?.dates[0]
+  const status = historical
+    ? zh
+      ? '历史快照'
+      : 'Archived'
+    : day?.date === today
+      ? zh
+        ? '今日已更新'
+        : 'Updated today'
+      : zh
+        ? '今日待更新 · 展示最近一期'
+        : 'Awaiting update · Latest available'
+  const query = date ? '?date=' + encodeURIComponent(date) : ''
   const fmt = new Intl.NumberFormat(locale)
   return (
     <>
@@ -34,6 +54,7 @@ export default async function Trending({ params, searchParams }: Props) {
           </h1>
           {day && (
             <ArchivePicker
+              ai={ai}
               dates={result.dates}
               date={day.date}
               label={zh ? '历史榜单' : 'Archive'}
@@ -41,9 +62,29 @@ export default async function Trending({ params, searchParams }: Props) {
           )}
         </div>
         <p className="text-secondary">{note(locale)}</p>
+        <nav aria-label={zh ? '榜单类型' : 'Rankings'} className="mt-6 flex flex-wrap gap-2">
+          {['all', 'ai'].map((key) => (
+            <Link
+              key={key}
+              href={'/trending' + query + (key === 'ai' ? (query ? '&' : '?') + 'tab=ai' : '')}
+              aria-current={ai === (key === 'ai') ? 'page' : undefined}
+              className="rounded-xl bg-muted px-5 py-2 font-semibold aria-[current=page]:bg-brand aria-[current=page]:text-ink"
+            >
+              {key === 'ai' ? (zh ? 'AI 热门' : 'AI picks') : zh ? '综合热榜' : 'Overall'}
+            </Link>
+          ))}
+        </nav>
+        {ai && (
+          <p className="mt-3 text-sm text-secondary">
+            {zh
+              ? '从完整日榜中按项目名称和简介识别 AI 相关项目，按新增 Star 排序。'
+              : 'AI projects identified by name and description across the daily chart.'}
+          </p>
+        )}
         {day ? (
           <>
             <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-2.5 text-[.9rem] text-secondary [&_a]:text-primary">
+              <span className="text-primary">{status}</span>
               <time dateTime={day.capturedAt}>
                 {day.date} ·{' '}
                 {new Intl.DateTimeFormat('en-GB', {
@@ -54,59 +95,97 @@ export default async function Trending({ params, searchParams }: Props) {
                 UTC+8
               </time>
               {day.date !== result.dates[0] && (
-                <Link href="/trending">{zh ? '返回最新' : 'Latest'}</Link>
+                <Link href={ai ? '/trending?tab=ai' : '/trending'}>
+                  {zh ? '返回最新' : 'Latest'}
+                </Link>
               )}
               <a href="https://github.com/trending?since=daily">GitHub Trending ↗</a>
             </div>
+            {!list.length && (
+              <p className="py-8">{zh ? '该期暂无 AI 榜单' : 'No AI chart for this date'}</p>
+            )}
             <ol>
-              {day.projects.map((project, i) => (
-                <li
-                  key={project.repo}
-                  className="first:[&_a]:rounded-2xl first:[&_a]:border-0 first:[&_a]:bg-linear-[112deg,hsl(var(--primary)/.12),transparent]"
-                >
-                  <a
-                    className="group grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2.5 border-t border-border px-3 py-5 transition-colors hover:bg-muted/50 min-[721px]:grid-cols-[3.5rem_minmax(0,1fr)_10rem] min-[721px]:gap-7 min-[721px]:py-7 min-[721px]:px-5"
-                    href={'https://github.com/' + project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
+              {list.map((project, i) => {
+                const old = prev?.findIndex((p) => p.repo === project.repo) ?? -1
+                const delta = prev && old >= 0 ? project.growth - prev[old].growth : 0
+                return (
+                  <li
+                    key={project.repo}
+                    className="first:[&_a]:rounded-2xl first:[&_a]:border-0 first:[&_a]:bg-linear-[112deg,hsl(var(--primary)/.12),transparent]"
                   >
-                    <span className="font-mono text-lg font-semibold text-muted-foreground min-[721px]:text-2xl in-first:text-primary">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h2 className="text-[clamp(1.2rem,2.2vw,1.75rem)] font-bold tracking-tight wrap-anywhere group-hover:text-primary">
-                        {project.repo}
-                        <ArrowUpRight className="ml-1.5 inline" size={20} />
-                      </h2>
-                      <p className="mt-2 mb-3.5 leading-[1.65] wrap-anywhere text-secondary">
-                        {project.description}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-5 text-[.9rem] text-secondary [&_span]:flex [&_span]:items-center [&_span]:gap-2.5">
-                        {project.language && <span>{project.language}</span>}
-                        <span>
-                          <Star size={15} />
-                          {fmt.format(project.stars)}
-                        </span>
+                    <a
+                      className="group grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2.5 border-t border-border px-3 py-5 transition-colors hover:bg-muted/50 min-[721px]:grid-cols-[3.5rem_minmax(0,1fr)_10rem] min-[721px]:gap-7 min-[721px]:py-7 min-[721px]:px-5"
+                      href={'https://github.com/' + project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="font-mono text-lg font-semibold text-muted-foreground min-[721px]:text-2xl in-first:text-primary">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <h2 className="text-[clamp(1.2rem,2.2vw,1.75rem)] font-bold tracking-tight wrap-anywhere group-hover:text-primary">
+                          {project.repo}
+                          <ArrowUpRight className="ml-1.5 inline" size={20} />
+                        </h2>
+                        <p className="mt-2 mb-3.5 leading-[1.65] wrap-anywhere text-secondary">
+                          {(zh && project.summary) || project.description}
+                        </p>
+                        {zh && (
+                          <p className="mb-4 leading-relaxed">
+                            <b className="text-primary">推荐理由 · </b>
+                            {project.reason ||
+                              '当日新增 ' +
+                                fmt.format(project.growth) +
+                                ' 个 Star，在本期排名第 ' +
+                                (i + 1) +
+                                '。'}
+                          </p>
+                        )}
+                        <div className="flex flex-wrap items-center gap-5 text-[.9rem] text-secondary [&_span]:flex [&_span]:items-center [&_span]:gap-2.5">
+                          {project.language && <span>{project.language}</span>}
+                          <span>
+                            <Star size={15} />
+                            {fmt.format(project.stars)}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="text-sm text-secondary max-[721px]:col-start-2 min-[721px]:text-right">
-                      <strong className="inline-flex flex-wrap items-center justify-end gap-2.5 align-middle text-lg text-primary tabular-nums max-[721px]:mr-2.5 min-[721px]:flex min-[721px]:text-[1.6rem]">
-                        <TrendingUp className="max-[721px]:w-[18px]" />+{fmt.format(project.growth)}
-                      </strong>
-                      {zh ? '当日新增 Star' : 'Stars gained'}
-                      <div className="mt-3.5 h-1 bg-border">
-                        <div
-                          className="h-full bg-primary"
-                          style={{
-                            width:
-                              (project.growth / Math.max(1, day.projects[0].growth)) * 100 + '%',
-                          }}
-                        />
+                      <div className="text-sm text-secondary max-[721px]:col-start-2 min-[721px]:text-right">
+                        <strong className="inline-flex flex-wrap items-center justify-end gap-2.5 align-middle text-lg text-primary tabular-nums max-[721px]:mr-2.5 min-[721px]:flex min-[721px]:text-[1.6rem]">
+                          <TrendingUp className="max-[721px]:w-[18px]" />+
+                          {fmt.format(project.growth)}
+                        </strong>
+                        {zh ? '当日新增 Star' : 'Stars gained'}
+                        {prev && (
+                          <p className="mt-2 text-xs">
+                            {zh ? '较上期 ' : 'vs prior '}
+                            {old < 0
+                              ? zh
+                                ? '新上榜'
+                                : 'New'
+                              : (old === i
+                                  ? zh
+                                    ? '持平'
+                                    : 'Same'
+                                  : (old > i ? '↑' : '↓') + Math.abs(old - i)) +
+                                ' · ' +
+                                (delta > 0 ? '+' : '') +
+                                fmt.format(delta) +
+                                ' ★'}
+                          </p>
+                        )}
+                        <div className="mt-3.5 h-1 bg-border">
+                          <div
+                            className="h-full bg-primary"
+                            style={{
+                              width: (project.growth / Math.max(1, list[0].growth)) * 100 + '%',
+                            }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  </a>
-                </li>
-              ))}
+                    </a>
+                  </li>
+                )
+              })}
             </ol>
           </>
         ) : (
@@ -120,7 +199,9 @@ export default async function Trending({ params, searchParams }: Props) {
                   ? '榜单暂时无法加载，请稍后重试。'
                   : 'Archive unavailable. Please retry later.'}
             </p>
-            <Link href="/trending">{zh ? '查看最新榜单' : 'Latest ranking'}</Link>
+            <Link href={ai ? '/trending?tab=ai' : '/trending'}>
+              {zh ? '查看最新榜单' : 'Latest ranking'}
+            </Link>
             <a href="https://github.com/trending?since=daily">GitHub Trending ↗</a>
           </div>
         )}
