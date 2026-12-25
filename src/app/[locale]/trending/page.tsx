@@ -55,6 +55,7 @@ export default async function Trending({ params, searchParams }: Props) {
           {day && (
             <ArchivePicker
               ai={ai}
+              latest={zh ? '最新' : 'Latest'}
               dates={result.dates}
               date={day.date}
               label={zh ? '历史榜单' : 'Archive'}
