@@ -1,21 +1,68 @@
-[![Mutter](public/mutter.svg)](https://next-blog-iota-wine.vercel.app/zh)
+<p align="center">
+  <a href="https://next-blog-iota-wine.vercel.app/zh"><img src="public/mutter.svg" width="208" alt="Mutter" /></a>
+</p>
 
-# Mutter · 代码与成长
+<h1 align="center">代码与成长</h1>
 
-我的个人博客，记录算法题的不同解法、前端开发中的取舍，以及这个网站本身的迭代过程。
+<p align="center">记录解题思路、前端实践与博客日常。</p>
 
-[中文首页](https://next-blog-iota-wine.vercel.app/zh) · [English](https://next-blog-iota-wine.vercel.app/en) · [订阅文章](https://next-blog-iota-wine.vercel.app/zh/feed.xml)
+<p align="center">
+  <a href="https://next-blog-iota-wine.vercel.app/zh"><strong>访问博客</strong></a> ·
+  <a href="https://next-blog-iota-wine.vercel.app/en">English</a> ·
+  <a href="https://next-blog-iota-wine.vercel.app/zh/feed.xml">RSS 订阅</a>
+</p>
 
-## 从这里开始
+<a href="https://next-blog-iota-wine.vercel.app/zh">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png" />
+    <img src="docs/images/home-light.png" alt="Mutter 博客首页，手写 M 和探索内容入口" width="100%" />
+  </picture>
+</a>
 
-- [技术博客](https://next-blog-iota-wine.vercel.app/zh/blog) — 按分类浏览，或用标题、摘要和标签搜索文章。
-- [每日推荐](https://next-blog-iota-wine.vercel.app/zh/trending) — 看 GitHub 日榜里哪些项目涨星最快。可以切换到 [AI 热门](https://next-blog-iota-wine.vercel.app/zh/trending?tab=ai)，也可以按日期回看往期榜单。
-- [提交记录](https://next-blog-iota-wine.vercel.app/zh/commits) — 浏览近期公开项目的部分提交和活跃日期。
-- [关于我](https://next-blog-iota-wine.vercel.app/zh/about) — 了解我在学什么、写什么。
+<p align="center">
+  <a href="https://next-blog-iota-wine.vercel.app/zh/blog">技术博客</a> ·
+  <a href="https://next-blog-iota-wine.vercel.app/zh/trending">每日推荐</a> ·
+  <a href="https://next-blog-iota-wine.vercel.app/zh/commits">提交记录</a> ·
+  <a href="https://next-blog-iota-wine.vercel.app/zh/about">关于我</a>
+</p>
 
-## 关于这个博客
+### 精选文章
 
-- [把 Mutter 博客跑起来：从本地启动到发布第一篇文章](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter) — 想在自己的电脑上试试，从这篇开始。也可直接读[仓库版](content/posts/getting-started-with-mutter.md)。
-- [早上九点，为什么榜单还是昨天的？](https://next-blog-iota-wine.vercel.app/zh/blog/how-mutter-works) — 从同一天的两个第十名，聊聊每日推荐背后的取舍。
+**[把 Mutter 博客跑起来](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)** · [EN](https://next-blog-iota-wine.vercel.app/en/blog/getting-started-with-mutter) · [仓库版](content/posts/getting-started-with-mutter.md)
 
-[English guide](https://next-blog-iota-wine.vercel.app/en/blog/getting-started-with-mutter) · [Daily Picks story](https://next-blog-iota-wine.vercel.app/en/blog/how-mutter-works) · [反馈问题](https://github.com/Mutter45/next-blog/issues)
+从本地启动到发布第一篇双语文章，跟着示例改一遍自己的博客。
+
+**[早上九点，为什么榜单还是昨天的？](https://next-blog-iota-wine.vercel.app/zh/blog/how-mutter-works)** · [EN](https://next-blog-iota-wine.vercel.app/en/blog/how-mutter-works)
+
+同一天的两张榜单，为什么会有两个第十名？聊聊采集时间、历史存档和推荐理由。
+
+### 最近更新
+
+<!-- posts:start -->
+
+- `2026-12-25`　[把 Mutter 博客跑起来：从本地启动到发布第一篇文章](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)
+- `2026-12-25`　[早上九点，为什么榜单还是昨天的？](https://next-blog-iota-wine.vercel.app/zh/blog/how-mutter-works)
+- `2026-12-23`　[用 AI 改造个人博客：从界面迭代到动态签名](https://next-blog-iota-wine.vercel.app/zh/blog/ai-assisted-blog-redesign)
+
+<!-- posts:end -->
+
+### GitHub 热门项目
+
+<!-- trending:start -->
+
+[2026-12-25](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-25) · 按当日新增 Star 排名
+
+1. [stablyai/orca](https://github.com/stablyai/orca)　**+3,035 ★**
+2. [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)　**+1,669 ★**
+3. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)　**+1,251 ★**
+
+<!-- trending:end -->
+
+[完整榜单](https://next-blog-iota-wine.vercel.app/zh/trending) · [AI 热门](https://next-blog-iota-wine.vercel.app/zh/trending?tab=ai)
+
+---
+
+<p align="center">
+  <a href="https://github.com/Mutter45">GitHub</a> ·
+  <a href="https://github.com/Mutter45/next-blog/issues">反馈问题</a>
+</p>
