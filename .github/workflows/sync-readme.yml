@@ -1,0 +1,53 @@
+name: Sync README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/posts/*.md'
+      - 'scripts/sync-readme.mjs'
+      - '.github/workflows/sync-readme.yml'
+      - 'README.md'
+  workflow_run:
+    workflows: ['Daily GitHub Trending']
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-readme
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/checkout@v6
+        with:
+          ref: trending-data
+          path: archive
+          sparse-checkout: index.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --omit=dev --replace-registry-host=always --ignore-scripts --no-audit --no-fund
+      - run: node scripts/sync-readme.mjs archive/index.json
+      - name: Publish changed sections
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m "docs(readme): refresh latest articles and GitHub picks [skip ci]"
+          git push origin HEAD:main
