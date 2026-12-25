@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Github, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import GitHubIcon from '@/components/GitHubIcon'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -118,7 +119,7 @@ export default function Header({ showBackButton = false, backHref = '/', backTex
             className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex size-[38px] items-center justify-center max-[351px]:w-8"
             aria-label="GitHub"
           >
-            <Github size={19} />
+            <GitHubIcon size={19} />
           </Link>
         </div>
       </nav>

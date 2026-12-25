@@ -1,6 +1,7 @@
 import PageMain from '@/components/PageMain'
 import { getTranslations } from 'next-intl/server'
-import { ArrowRight, BookOpen, Code2, Github, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, Code2, Zap } from 'lucide-react'
+import GitHubIcon from '@/components/GitHubIcon'
 import { Link } from '@/i18n/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -16,7 +17,7 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
   const topics = [
     { key: 'leetcode', description: 'leetcodeDesc', icon: Zap, href: '/blog?category=leetcode' },
     { key: 'techLearning', description: 'techLearningDesc', icon: Code2, href: '/blog' },
-    { key: 'codeCommits', description: 'codeCommitsDesc', icon: Github, href: '/commits' },
+    { key: 'codeCommits', description: 'codeCommitsDesc', icon: GitHubIcon, href: '/commits' },
   ] as const
   return (
     <>
@@ -43,7 +44,7 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
                 href="https://github.com/Mutter45"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-[1.15rem] py-[.7rem] font-[650] transition duration-200 motion-safe:hover:-translate-y-[3px] bg-muted/65 hover:bg-muted"
               >
-                <Github size={19} />
+                <GitHubIcon size={19} />
                 {t('viewCode')}
               </Link>
             </div>

@@ -1,7 +1,8 @@
 'use client'
 
 import PageMain from '@/components/PageMain'
-import { Activity, CalendarDays, GitCommitHorizontal, Github } from 'lucide-react'
+import { Activity, CalendarDays, GitCommitHorizontal } from 'lucide-react'
+import GitHubIcon from '@/components/GitHubIcon'
 import { useTranslations } from 'next-intl'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -89,7 +90,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
           {!commits.length && (
             <div className="rounded-2xl bg-panel shadow-panel flex items-center gap-4 p-5 text-secondary">
               <span className="grid size-[42px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
-                <Github size={23} />
+                <GitHubIcon size={23} />
               </span>
               <p className="text-[.9rem] text-secondary">{t('noData')}</p>
             </div>
