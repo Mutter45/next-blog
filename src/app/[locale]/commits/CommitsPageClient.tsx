@@ -28,7 +28,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
         </section>
         <section className="mb-4 grid gap-4 min-[641px]:grid-cols-2" aria-label={t('title')}>
           <div className="rounded-2xl bg-panel shadow-panel flex items-center gap-4 p-5">
-            <span className="grid size-[42px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
+            <span className="grid size-10.5 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
               <GitCommitHorizontal size={22} />
             </span>
             <div>
@@ -39,7 +39,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
             </div>
           </div>
           <div className="rounded-2xl bg-panel shadow-panel flex items-center gap-4 p-5">
-            <span className="grid size-[42px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
+            <span className="grid size-10.5 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
               <CalendarDays size={22} />
             </span>
             <div>
@@ -59,7 +59,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
           </div>
           <div className="overflow-x-auto pb-1">
             <div
-              className="grid min-w-[650px] grid-flow-col auto-cols-[minmax(9px,1fr)] grid-rows-[repeat(7,minmax(9px,1fr))] gap-1"
+              className="grid min-w-162.5 grid-flow-col auto-cols-[minmax(9px,1fr)] grid-rows-[repeat(7,minmax(9px,1fr))] gap-1"
               role="img"
               aria-label={t('contributionGraph')}
             >
@@ -89,7 +89,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
           </div>
           {!commits.length && (
             <div className="rounded-2xl bg-panel shadow-panel flex items-center gap-4 p-5 text-secondary">
-              <span className="grid size-[42px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
+              <span className="grid size-10.5 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
                 <GitHubIcon size={23} />
               </span>
               <p className="text-[.9rem] text-secondary">{t('noData')}</p>
@@ -101,7 +101,7 @@ export default function CommitsPageClient({ commits, stats, days }: Props) {
                 key={commit.sha}
                 className="rounded-2xl bg-panel shadow-panel flex items-center gap-4 p-5 text-secondary wrap-anywhere"
               >
-                <span className="size-[9px] shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                <span className="size-2.25 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                 <div>
                   <a
                     className="font-semibold text-foreground hover:text-primary"

@@ -49,7 +49,7 @@ export default function LanguageSwitcher() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-[120px] py-2"
+          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-30 py-2"
         >
           {routing.locales.map((loc) => {
             const lang = languageNames[loc as keyof typeof languageNames]

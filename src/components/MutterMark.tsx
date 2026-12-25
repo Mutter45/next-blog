@@ -1,7 +1,7 @@
 export default function MutterMark() {
   return (
     <span
-      className="grid h-[42px] w-[164px] place-items-center max-[641px]:w-[120px] max-[381px]:w-[96px]"
+      className="grid h-10.5 w-41 place-items-center max-[641px]:w-30 max-[381px]:w-24"
       aria-hidden="true"
     >
       <svg className="block h-auto w-full overflow-visible" viewBox="100 85 660 125" fill="none">

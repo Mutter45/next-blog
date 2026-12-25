@@ -11,7 +11,7 @@ import MutterMark from './MutterMark'
 import PalettePicker from './PalettePicker'
 
 const navLink =
-  'rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground relative px-3.5 py-2.5 text-[0.95rem] font-semibold max-[921px]:aria-[current=page]:after:hidden max-[421px]:text-sm aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-1/4 aria-[current=page]:after:bottom-[3px] aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded aria-[current=page]:after:bg-primary'
+  'rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground relative px-3.5 py-2.5 text-[0.95rem] font-semibold max-[921px]:aria-[current=page]:after:hidden max-[421px]:text-sm aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-1/4 aria-[current=page]:after:bottom-0.75 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded aria-[current=page]:after:bg-primary'
 
 interface HeaderProps {
   showBackButton?: boolean
@@ -52,7 +52,7 @@ export default function Header({ showBackButton = false, backHref = '/', backTex
   return (
     <header className="sticky top-0 z-30 bg-background/72 shadow-[0_6px_32px_rgb(0_0_0/.055)] backdrop-blur-[22px] backdrop-saturate-145">
       <nav
-        className="relative mx-auto flex min-h-[72px] w-[calc(100%-3rem)] max-w-[1320px] items-center gap-6 max-[921px]:min-h-16 max-[921px]:gap-1 max-[921px]:w-[calc(100%-2rem)] max-[380px]:w-[calc(100%-1rem)]"
+        className="relative mx-auto flex min-h-18 w-[calc(100%-3rem)] max-w-330 items-center gap-6 max-[921px]:min-h-16 max-[921px]:gap-1 max-[921px]:w-[calc(100%-2rem)] max-[380px]:w-[calc(100%-1rem)]"
         aria-label={t('home')}
       >
         <div className="flex items-center">
@@ -116,7 +116,7 @@ export default function Header({ showBackButton = false, backHref = '/', backTex
           <LanguageSwitcher />
           <Link
             href="https://github.com/Mutter45"
-            className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex size-[38px] items-center justify-center max-[351px]:w-8"
+            className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex size-9.5 items-center justify-center max-[351px]:w-8"
             aria-label="GitHub"
           >
             <GitHubIcon size={19} />

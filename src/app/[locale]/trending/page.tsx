@@ -169,8 +169,7 @@ export default async function Trending({ params, searchParams }: Props) {
                       </div>
                       <div className="text-sm text-secondary max-[721px]:col-start-2 min-[721px]:text-right">
                         <strong className="inline-flex flex-wrap items-center justify-end gap-2.5 align-middle text-lg text-primary tabular-nums max-[721px]:mr-2.5 min-[721px]:flex min-[721px]:text-[1.6rem]">
-                          <TrendingUp className="max-[721px]:w-[18px]" />+
-                          {fmt.format(project.growth)}
+                          <TrendingUp className="max-[721px]:w-4.5" />+{fmt.format(project.growth)}
                         </strong>
                         {zh ? '当日新增 Star' : 'Stars gained'}
                         {prev && (

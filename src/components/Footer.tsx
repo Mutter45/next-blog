@@ -8,7 +8,7 @@ export default function Footer() {
   const t = useTranslations('home')
   return (
     <footer className="mt-auto bg-card/30 text-secondary">
-      <div className="mx-auto w-[calc(100%-3rem)] max-w-[1240px] max-[641px]:w-[calc(100%-2rem)] flex min-h-[72px] items-center justify-between gap-4 text-[.83rem] max-[641px]:flex-wrap max-[641px]:justify-center max-[641px]:py-4 max-[641px]:text-center">
+      <div className="mx-auto w-[calc(100%-3rem)] max-w-310 max-[641px]:w-[calc(100%-2rem)] flex min-h-18 items-center justify-between gap-4 text-[.83rem] max-[641px]:flex-wrap max-[641px]:justify-center max-[641px]:py-4 max-[641px]:text-center">
         <div className="flex items-center gap-2 font-bold text-foreground">
           <Activity size={17} />
           <span>MUTTER / DEVLOG</span>

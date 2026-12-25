@@ -15,7 +15,7 @@ export default function PageMain({
 }) {
   return (
     <main
-      className={`mx-auto w-[calc(100%-2rem)] max-w-[1240px] min-[641px]:w-[calc(100%-3rem)] ${padding[spacing]}`}
+      className={`mx-auto w-[calc(100%-2rem)] max-w-310 min-[641px]:w-[calc(100%-3rem)] ${padding[spacing]}`}
     >
       {children}
     </main>

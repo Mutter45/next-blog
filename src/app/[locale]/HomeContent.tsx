@@ -23,18 +23,18 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
     <>
       <Header />
       <PageMain spacing="home">
-        <section className="grid min-h-[330px] grid-cols-[1.1fr_.9fr] items-center gap-6 pt-4 pb-10 max-[801px]:min-h-[260px] max-[801px]:grid-cols-[1fr_.8fr] max-[641px]:grid-cols-1 max-[641px]:gap-2 max-[641px]:pb-6">
+        <section className="grid min-h-82.5 grid-cols-[1.1fr_.9fr] items-center gap-6 pt-4 pb-10 max-[801px]:min-h-65 max-[801px]:grid-cols-[1fr_.8fr] max-[641px]:grid-cols-1 max-[641px]:gap-2 max-[641px]:pb-6">
           <div className="motion-safe:animate-[rise-in_.7s_cubic-bezier(.22,1,.36,1)_both]">
             <h1 className="mb-4 text-[clamp(3rem,7.2vw,6.5rem)] leading-[1.06] font-[850] tracking-[-.075em] max-[641px]:text-[clamp(2.8rem,11vw,4rem)]">
               {t('title')}
             </h1>
-            <p className="max-w-[34rem] text-[clamp(1.05rem,1.7vw,1.35rem)] leading-[1.65] text-secondary">
+            <p className="max-w-136 text-[clamp(1.05rem,1.7vw,1.35rem)] leading-[1.65] text-secondary">
               {t('subtitle')}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/blog"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-[1.15rem] py-[.7rem] font-[650] transition duration-200 motion-safe:hover:-translate-y-[3px] bg-brand text-ink shadow-[0_5px_20px_hsl(var(--primary)/.14)]"
+                className="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-lg px-[1.15rem] py-[.7rem] font-[650] transition duration-200 motion-safe:hover:-translate-y-0.75 bg-brand text-ink shadow-[0_5px_20px_hsl(var(--primary)/.14)]"
               >
                 <BookOpen size={19} />
                 {t('startReading')}
@@ -42,7 +42,7 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
               </Link>
               <Link
                 href="https://github.com/Mutter45"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-[1.15rem] py-[.7rem] font-[650] transition duration-200 motion-safe:hover:-translate-y-[3px] bg-muted/65 hover:bg-muted"
+                className="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-lg px-[1.15rem] py-[.7rem] font-[650] transition duration-200 motion-safe:hover:-translate-y-0.75 bg-muted/65 hover:bg-muted"
               >
                 <GitHubIcon size={19} />
                 {t('viewCode')}
@@ -62,10 +62,10 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
               <Link
                 key={key}
                 href={href}
-                className="rounded-2xl bg-panel shadow-panel group animate-card-enter relative block min-h-[175px] p-6 transition duration-250 hover:shadow-lift motion-safe:hover:-translate-y-1"
+                className="rounded-2xl bg-panel shadow-panel group animate-card-enter relative block min-h-43.75 p-6 transition duration-250 hover:shadow-lift motion-safe:hover:-translate-y-1"
               >
                 <div className="mb-4">
-                  <span className="grid size-[42px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
+                  <span className="grid size-10.5 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
                     <Icon size={23} />
                   </span>
                 </div>

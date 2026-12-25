@@ -82,7 +82,7 @@ export default function PalettePicker() {
       <button
         ref={trigger}
         type="button"
-        className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground grid size-9 place-items-center aria-expanded:bg-muted aria-expanded:text-foreground max-[351px]:w-[30px]"
+        className="rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground grid size-9 place-items-center aria-expanded:bg-muted aria-expanded:text-foreground max-[351px]:w-7.5"
         aria-label={t('open')}
         aria-expanded={open}
         aria-controls="palette-panel"
@@ -93,7 +93,7 @@ export default function PalettePicker() {
       {open && (
         <div
           id="palette-panel"
-          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] w-[225px] p-4 text-popover-foreground"
+          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] w-56.25 p-4 text-popover-foreground"
           role="group"
           aria-label={t('title')}
         >
@@ -127,7 +127,7 @@ export default function PalettePicker() {
             <span>HEX</span>
             <input
               value={hex}
-              className="w-[90px] rounded border border-border bg-background px-1.5 py-1 font-mono"
+              className="w-22.5 rounded border border-border bg-background px-1.5 py-1 font-mono"
               maxLength={7}
               spellCheck={false}
               aria-label="HEX"

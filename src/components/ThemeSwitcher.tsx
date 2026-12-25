@@ -103,7 +103,7 @@ export default function ThemeSwitcher() {
       <button
         ref={trigger}
         type="button"
-        className="group rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex min-h-[38px] items-center gap-1 px-2.5 py-2 max-[351px]:px-1"
+        className="group rounded-lg text-secondary transition-colors duration-200 hover:bg-primary/10 hover:text-foreground flex min-h-9.5 items-center gap-1 px-2.5 py-2 max-[351px]:px-1"
         aria-label={t('select')}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -115,7 +115,7 @@ export default function ThemeSwitcher() {
       {open && (
         <div
           ref={menu}
-          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-[172px] p-1.5"
+          className="absolute right-0 top-full mt-2 z-40 rounded-xl border border-border/45 bg-popover shadow-menu motion-safe:animate-[menu-in_.18s_ease-out_both] min-w-43 p-1.5"
           role="menu"
           aria-label={t('select')}
         >
