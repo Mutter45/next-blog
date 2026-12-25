@@ -196,3 +196,7 @@ MIT License
 北京时间 09:00 主任务，09:17、09:47、10:17、10:47、12:23、17:23 补跑检查。同一天已有快照时跳过。Actions 调度可能延迟，页面以采集时间为准。AI 榜从完整日榜的名称和简介按关键词筛选，独立取前十。排名和新增 Star 的变化均与上一期同榜比较。旧快照未保存 AI 数据，无法完整还原。
 
 可在 GitHub Actions 仓库 Variables 中配置 TRENDING_AI_URL（可信 HTTPS Chat Completions 完整地址）、TRENDING_AI_MODEL，在 Secrets 中配置 TRENDING_AI_KEY。仅向该服务发送公开项目名和描述。未配置或请求失败时沿用内置中文介绍，其他项目展示原简介和按 Star 数据生成的推荐理由。
+
+### README 中文分析
+
+GitHub Actions 的 Repository secrets 添加 GROQ*API_KEY 即可选用 Groq 的 openai/gpt-oss-120b。该密钥优先于上述自定义接口，仅供采集任务使用。未配置 Groq 时可以继续使用 TRENDING_AI*\* 兼容接口。仅使用公开仓库 README 的前 3000 个清洗后字符和最多 500 字的项目描述，模型返回用途、技术亮点、适用人群、推荐理由。Groq 模式下请求间隔至少 25 秒。缺失 README、接口受限或响应不完整时保留默认理由。手动运行已有快照的日期仅验证新结果，不覆盖原记录。

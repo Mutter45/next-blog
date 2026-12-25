@@ -13,7 +13,7 @@ jobs:
   archive:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,6 +24,7 @@ jobs:
           path: archive
       - name: Capture daily ranking
         env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRENDING_AI_URL: ${{ vars.TRENDING_AI_URL }}
           TRENDING_AI_MODEL: ${{ vars.TRENDING_AI_MODEL }}
           TRENDING_AI_KEY: ${{ secrets.TRENDING_AI_KEY }}

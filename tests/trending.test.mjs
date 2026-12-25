@@ -62,11 +62,21 @@ test('Chinese recommendations survive model outages', async () => {
   await recommend([project], async () => new Response('', { status: 503 }), config)
   assert.match(project.reason, /日榜新增/)
   const content = JSON.stringify({
-    items: [{ repo: project.repo, summary: '示例项目', reason: '便于学习' }],
+    summary: '示例项目',
+    highlights: '增量构建',
+    audience: '前端开发者',
+    reason: '便于学习',
   })
   await recommend(
     [project],
-    async () => Response.json({ choices: [{ message: { content } }] }),
+    async (url, options) => {
+      if (url.includes('api.github.com')) {
+        assert.equal(options.headers.Authorization, undefined)
+        return new Response('README '.repeat(30))
+      }
+      assert.ok(options.body.includes('README README'))
+      return Response.json({ choices: [{ message: { content } }] })
+    },
     config,
   )
   assert.equal(project.reason, '便于学习')
