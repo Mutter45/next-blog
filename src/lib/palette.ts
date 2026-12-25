@@ -1,11 +1,11 @@
-export const DEFAULT_COLOR = '#c5f451'
+export const DEFAULT_COLOR = '#ff83b5'
 export const PALETTE_KEY = 'blog-palette'
 
 export const swatches = [
-  { name: 'lime', color: DEFAULT_COLOR },
+  { name: 'lime', color: '#c5f451' },
   { name: 'blue', color: '#65a9ff' },
   { name: 'violet', color: '#b294ff' },
-  { name: 'pink', color: '#ff83b5' },
+  { name: 'pink', color: DEFAULT_COLOR },
   { name: 'orange', color: '#ffad62' },
   { name: 'teal', color: '#45d6b0' },
 ] as const

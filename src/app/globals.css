@@ -4,8 +4,8 @@
 
 :root,
 [data-theme='dark'] {
-  --brand-color: #c5f451;
-  --brand-ink: #202515;
+  --brand-color: #ff83b5;
+  --brand-ink: #111111;
   color-scheme: dark;
   --background: 75 8% 9%;
   --foreground: 65 22% 94%;
@@ -13,13 +13,13 @@
   --card-foreground: 65 22% 94%;
   --popover: 75 8% 16%;
   --popover-foreground: 65 22% 94%;
-  --primary: var(--brand-dark-primary, 78 88% 62%);
+  --primary: var(--brand-dark-primary, 335.8 100% 75.7%);
   --primary-foreground: 75 16% 9%;
   --secondary: 70 8% 70%;
   --secondary-foreground: 65 22% 94%;
   --muted: 75 8% 19%;
   --muted-foreground: 70 8% 65%;
-  --accent: var(--brand-hue, 76) 24% 23%;
+  --accent: var(--brand-hue, 336) 24% 23%;
   --accent-foreground: var(--primary);
   --border: 75 7% 26%;
   --ring: var(--primary);
@@ -34,13 +34,13 @@
   --card-foreground: 75 13% 12%;
   --popover: 55 30% 99%;
   --popover-foreground: 75 13% 12%;
-  --primary: var(--brand-light-primary, 82 64% 28%);
+  --primary: var(--brand-light-primary, 335.8 100% 38%);
   --primary-foreground: 0 0% 100%;
   --secondary: 75 7% 36%;
   --secondary-foreground: 75 13% 12%;
   --muted: 65 13% 89%;
   --muted-foreground: 75 7% 38%;
-  --accent: var(--brand-hue, 76) 43% 84%;
+  --accent: var(--brand-hue, 336) 43% 84%;
   --accent-foreground: var(--primary);
   --border: 70 11% 80%;
   --ring: var(--primary);
