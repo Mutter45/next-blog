@@ -1,5 +1,5 @@
 const curve =
-  'M42 208C84 117 146 44 198 62C246 79 209 154 157 217C119 264 98 298 124 310C156 325 226 267 284 199C335 140 381 77 418 83C456 89 443 142 406 196C371 248 325 282 293 268C262 254 274 210 310 159'
+  'M46 279C70 196 137 57 191 57C242 57 192 207 179 267C208 191 294 63 343 63C398 63 318 226 334 264C347 296 403 247 440 201'
 
 export default function TechOrbit() {
   return (
@@ -48,7 +48,7 @@ export default function TechOrbit() {
           <use href="#m-ribbon-path" className="ribbon-sweep" strokeWidth="2.5" />
         </g>
         <circle cx="56" cy="96" r="3" className="ribbon-spark" />
-        <path d="m422 98 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" className="ribbon-spark" />
+        <path d="m427 104 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" className="ribbon-spark" />
       </svg>
     </div>
   )
