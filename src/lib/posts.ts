@@ -1,8 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import matter from 'gray-matter'
-import { remark } from 'remark'
-import html from 'remark-html'
 import { postSchema } from './post-schema'
 import type { BlogPost, BlogPostMeta } from './types'
 import { getReadingTime } from './reading-time'
@@ -63,11 +61,7 @@ export async function getSortedPostsData(locale = 'zh'): Promise<BlogPostMeta[]>
 }
 
 export async function getPostData(slug: string, locale = 'zh'): Promise<BlogPost> {
-  const post = await readPost(slug, locale)
-  // The page already renders the article title as its main heading.
-  const body = post.content.replace(/^\s*# [^\r\n]*(?:\r?\n|$)/, '')
-  const content = String(await remark().use(html).process(body))
-  return { ...post, content }
+  return readPost(slug, locale)
 }
 
 export async function getPostsByCategory(category: string): Promise<BlogPostMeta[]> {

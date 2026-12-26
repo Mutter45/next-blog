@@ -22,7 +22,12 @@ export default function LanguageSwitcher() {
   const currentLanguage = languageNames[locale as keyof typeof languageNames]
 
   const switchLanguage = (newLocale: string) => {
-    router.replace(pathname + window.location.search + window.location.hash, {
+    // Article translations can have different headings and section counts.
+    const hash =
+      newLocale !== locale && window.location.hash.startsWith('#section-')
+        ? ''
+        : window.location.hash
+    router.replace(pathname + window.location.search + hash, {
       locale: newLocale as 'zh' | 'en',
     })
     setIsOpen(false)

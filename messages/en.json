@@ -31,6 +31,25 @@
     "statsTitle": "Blog index"
   },
   "blog": {
+    "tagNames": {
+      "AI 协作": "AI collaboration",
+      "前端设计": "UI design",
+      "主题系统": "Theming",
+      "个人博客": "Personal blogging",
+      "算法": "Algorithms",
+      "递归": "Recursion",
+      "链表": "Linked lists",
+      "迭代": "Iteration",
+      "哈希表": "Hash tables",
+      "数组": "Arrays",
+      "双指针": "Two pointers",
+      "性能优化": "Performance",
+      "事件循环": "Event loop",
+      "内存管理": "Memory management",
+      "泛型": "Generics",
+      "类型系统": "Type system",
+      "高级特性": "Advanced features"
+    },
     "title": "Tech Blog",
     "subtitle": "Record learning journey, share tech insights",
     "readMore": "Read More",
@@ -46,7 +65,16 @@
     "search": "Search titles, summaries or tags",
     "linkCopied": "Link copied",
     "copyFailed": "Could not copy. Please copy the address manually.",
-    "originalLanguage": "The article body is available in Chinese."
+    "originalLanguage": "The article body is available in Chinese.",
+    "contents": "On this page",
+    "close": "Close contents",
+    "backTop": "Back to top",
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "navigation": "Post navigation",
+    "previous": "← Previous post",
+    "next": "Next post →",
+    "related": "Related posts"
   },
   "commits": {
     "title": "GitHub Commit History",

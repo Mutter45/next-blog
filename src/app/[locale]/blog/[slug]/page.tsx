@@ -1,7 +1,8 @@
-import { getPostData, getAllPostSlugs } from '@/lib/posts'
+import { getPostData, getAllPostSlugs, getSortedPostsData } from '@/lib/posts'
 import { pageMetadata } from '@/lib/metadata'
 import { notFound } from 'next/navigation'
-import BlogPostClient from './BlogPostClient'
+import BlogArticle from './BlogArticle'
+import { cache } from 'react'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 
@@ -11,10 +12,10 @@ export async function generateStaticParams() {
   return (await getAllPostSlugs()).map((slug) => ({ slug }))
 }
 
-async function loadPost(slug: string, locale: string) {
+const loadPost = cache(async function loadPost(slug: string, locale: string) {
   if (!(await getAllPostSlugs()).includes(slug)) notFound()
   return getPostData(slug, locale)
-}
+})
 
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug, locale } = await params
-  const post = await loadPost(slug, locale)
+  const [post, posts] = await Promise.all([loadPost(slug, locale), getSortedPostsData(locale)])
   return (
     <>
       <Header />
-      <BlogPostClient post={post} />
+      <BlogArticle post={post} posts={posts} />
       <Footer />
     </>
   )
