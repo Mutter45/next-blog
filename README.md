@@ -50,11 +50,11 @@
 
 <!-- trending:start -->
 
-[2026-12-25](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-25) · 按当日新增 Star 排名
+[2026-12-26](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-26) · 按当日新增 Star 排名
 
-1. [stablyai/orca](https://github.com/stablyai/orca)　**+3,035 ★**
-2. [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)　**+1,669 ★**
-3. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)　**+1,251 ★**
+1. [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)　**+2,375 ★**
+2. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)　**+1,962 ★**
+3. [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)　**+1,504 ★**
 
 <!-- trending:end -->
 
