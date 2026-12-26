@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "trending-data": false } },
+  "ignoreCommand": "exit 0"
+}
