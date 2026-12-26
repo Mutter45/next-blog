@@ -82,8 +82,17 @@
     "select": "Choose theme"
   },
   "about": {
-    "title": "About the blog",
-    "description": "Mutter’s personal technical blog, with notes on algorithms, TypeScript, Node.js and learning to code.",
-    "read": "Read the blog"
+    "title": "About me",
+    "hello": "Hi, I’m Mutter",
+    "description": "I work on the frontend, mostly with Vue and React. Sometimes I build small tools too, like a command that sends a message to a WeCom group right from my terminal.",
+    "story": "This blog is where I keep my coding notes. Some posts are about an algorithm problem I spent ages on. Others are about a TypeScript type that took a few tries to wrap my head around.",
+    "projects": "Things I’ve built",
+    "print": "Add printing to Vue apps with one implementation for Vue 2.7 and Vue 3.",
+    "bot": "Send messages to a WeCom bot from the terminal. Type a message directly or read Markdown from a file.",
+    "blog": "The site you’re reading. I built it with Next.js, with posts in Chinese and English and a customizable color palette.",
+    "writing": "About this blog",
+    "note": "The last time I worked on the design, I planned to tweak the layout and colors. Somewhere along the way I ended up animating my handwritten signature, too. I wrote up how it all came together.",
+    "redesign": "Read the story behind the redesign",
+    "read": "All posts"
   }
 }
