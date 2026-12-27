@@ -50,11 +50,11 @@
 
 <!-- trending:start -->
 
-[2026-12-26](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-26) · 按当日新增 Star 排名
+[2026-12-27](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-27) · 按当日新增 Star 排名
 
-1. [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)　**+2,375 ★**
-2. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)　**+1,962 ★**
-3. [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)　**+1,504 ★**
+1. [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)　**+1,380 ★**
+2. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)　**+1,299 ★**
+3. [Thysrael/Horizon](https://github.com/Thysrael/Horizon)　**+1,276 ★**
 
 <!-- trending:end -->
 
