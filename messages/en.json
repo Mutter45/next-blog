@@ -9,8 +9,8 @@
     "language": "Change language"
   },
   "home": {
-    "title": "Code & Growth",
-    "subtitle": "Record your learning process and share your daily life thoughts",
+    "title": "AI Journey",
+    "subtitle": "My experiments with AI coding tools, frontend notes, and algorithm walkthroughs.",
     "startReading": "Start Reading",
     "viewCode": "GitHub",
     "leetcode": "LeetCode",
@@ -25,7 +25,7 @@
       "commits": "Categories",
       "passion": "Tags"
     },
-    "footer": "© {year} Personal tech blog · Built with Next.js",
+    "footer": "© {year} Mutter · Built with Next.js",
     "eyebrow": "DEVELOPER SPACE",
     "topicsTitle": "Explore topics",
     "statsTitle": "Blog index"

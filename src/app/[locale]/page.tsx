@@ -1,15 +1,12 @@
+import { getTranslations } from 'next-intl/server'
 import { pageMetadata } from '@/lib/metadata'
 import HomeContent from './HomeContent'
 import { getSortedPostsData } from '@/lib/posts'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  return pageMetadata(
-    locale,
-    '',
-    locale === 'zh' ? '代码与成长' : 'Code & Growth',
-    locale === 'zh' ? '记录学习历程与技术分享' : 'Learning notes and technical articles',
-  )
+  const t = await getTranslations({ locale, namespace: 'home' })
+  return pageMetadata(locale, '', t('title'), t('subtitle'))
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {

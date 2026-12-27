@@ -9,8 +9,8 @@
     "language": "切换语言"
   },
   "home": {
-    "title": "代码与成长",
-    "subtitle": "记录学习历程，日常生活感想分享",
+    "title": "AI之旅",
+    "subtitle": "记录我用 AI 写代码的尝试，也分享前端开发笔记和算法题解。",
     "startReading": "开始阅读",
     "viewCode": "GitHub",
     "leetcode": "LeetCode",
@@ -25,7 +25,7 @@
       "commits": "文章分类",
       "passion": "标签数量"
     },
-    "footer": "© {year} 个人技术博客 · 基于 Next.js 构建",
+    "footer": "© {year} Mutter · 基于 Next.js 构建",
     "eyebrow": "个人开发者空间",
     "topicsTitle": "探索内容",
     "statsTitle": "博客数据"

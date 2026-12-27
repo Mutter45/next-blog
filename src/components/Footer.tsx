@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="mx-auto w-[calc(100%-3rem)] max-w-310 max-[641px]:w-[calc(100%-2rem)] flex min-h-18 items-center justify-between gap-4 text-[.83rem] max-[641px]:flex-wrap max-[641px]:justify-center max-[641px]:py-4 max-[641px]:text-center">
         <div className="flex items-center gap-2 font-bold text-foreground">
           <Activity size={17} />
-          <span>MUTTER / DEVLOG</span>
+          <span>{t('title')}</span>
         </div>
         <p>{t('footer', { year: new Date().getFullYear() })}</p>
         <Link href="/feed.xml" className="flex items-center gap-1.5 hover:text-primary">

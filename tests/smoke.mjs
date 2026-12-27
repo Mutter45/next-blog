@@ -36,8 +36,8 @@ try {
   }
   assert.ok(ready, 'Server did not start: ' + output)
   for (const [path, status, text] of [
-    ['/zh', 200, '代码与成长'],
-    ['/en', 200, 'Code &amp; Growth'],
+    ['/zh', 200, 'AI之旅'],
+    ['/en', 200, 'AI Journey'],
     ['/en/blog?category=leetcode', 200, 'Two Sum'],
     ['/en/blog/leetcode-reverse-list', 200, 'Reverse Linked List'],
     ['/zh/blog/missing-post', 404, ''],

@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
 import { getSortedPostsData } from '@/lib/posts'
@@ -6,6 +7,7 @@ import { escapeXml, siteUrl } from '@/lib/site'
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) return new Response('Not found', { status: 404 })
+  const t = await getTranslations({ locale, namespace: 'home' })
   const posts = await getSortedPostsData(locale)
   const base = siteUrl() + '/' + locale
   const items = posts
@@ -25,9 +27,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
     )
     .join('')
   const xml =
-    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Mutter Blog</title><link>' +
+    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>' +
+    escapeXml(t('title')) +
+    '</title><link>' +
     escapeXml(base + '/blog') +
-    '</link><description>Blog articles</description><language>' +
+    '</link><description>' +
+    escapeXml(t('subtitle')) +
+    '</description><language>' +
     locale +
     '</language>' +
     items +

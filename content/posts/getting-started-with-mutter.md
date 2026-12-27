@@ -1,20 +1,20 @@
 ---
-title: '把 Mutter 博客跑起来：从本地启动到发布第一篇文章'
+title: '把整个项目跑起来：从本地预览到发布第一篇双语文章'
 date: '2026-12-25'
-excerpt: '用四条命令打开本地首页，再写一篇双语短文。跟着这篇文章走一遍 Next.js 路由、Markdown 渲染、主题配色和发布检查。'
+excerpt: '用四条命令启动完整的 Next.js 博客，逐页验证功能，再换上自己的站名、文章和 GitHub 账号。'
 category: 'general'
 tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Markdown', 'next-intl']
 translations:
   en:
-    title: 'Run Mutter Locally and Publish Your First Post'
-    excerpt: 'Start the site in four commands, publish a bilingual post and follow it through the Next.js routes, Markdown renderer and deployment checks.'
+    title: 'Run the Full Project and Publish Your First Bilingual Post'
+    excerpt: 'Start the full Next.js blog in four commands, check each page, then add your own site name, posts and GitHub profile.'
 ---
 
-第一次把这个博客拉到电脑上，我建议先做一件小事：写一篇只有两句话的文章，再去首页看文章总数有没有加一。顺着这次变化看代码，比从头读一遍目录容易得多。
+这个示例把首页、文章、每日推荐、提交记录和 RSS 放在同一个 Next.js 项目里。只需启动一个开发服务，就能浏览整站。文章存在仓库的 Markdown 文件中，本地写作无需数据库、GitHub 令牌或 AI 密钥。
 
-## 先把首页跑起来
+## 启动完整项目
 
-准备好 Git 和 Node.js。仓库的 `.nvmrc` 固定为 `22.19.0`，用 `node -v` 可以查看当前版本。打开终端，进入你平时存放项目的目录，依次执行：
+准备好 Git 和 Node.js。仓库的 `.nvmrc` 固定为 `22.21.1`，用 `node -v` 可以查看当前版本。打开终端，进入你平时存放项目的目录，依次执行：
 
 ```bash
 git clone https://github.com/Mutter45/next-blog.git
@@ -27,9 +27,18 @@ npm run dev
 
 已经下载过代码、装好依赖的话，下次在 `next-blog` 目录执行 `npm run dev` 就够了。只想写文章或调样式，可以先跳过环境变量。首次编译会通过 `next/font/google` 获取 Geist 字体，遇到字体下载错误时先检查网络。
 
-## 写两句话试试
+## 怎样确认整个站点都跑通了？
 
-这个站用 Next.js 16 的 App Router。以你正在读的文章为例，中文原稿是 `content/posts/how-mutter-works.md`。去掉扩展名，文件名就是链接最后的 `how-mutter-works`。以后改标题不影响别人收藏的地址，改文件名就会。
+在本地首页按下面的顺序走一遍。以下路径都接在终端显示的本地地址后面。
+
+1. 打开 `/zh`，记下文章总数。切换到英文，确认地址变成 `/en`，导航也换成英文。
+2. 在 `/zh/blog` 选择一个分类，打开一篇文章，再切换语言。地址中的文章文件名应保持不变。
+3. 访问 `/zh/about` 看作者资料，打开 `/zh/feed.xml` 查找刚才的文章标题。RSS 返回的是 XML。
+4. 打开 `/zh/trending` 和 `/zh/commits`。前者读取公开榜单快照，后者请求 GitHub API。如果只有这两页缺数据，先检查网络和 GitHub 请求额度。
+
+## 写一篇文章，验证首页统计
+
+这个站用 Next.js 16 的 App Router。以你正在读的文章为例，中文原稿是 `content/posts/getting-started-with-mutter.md`。去掉扩展名，文件名就是链接最后的 `getting-started-with-mutter`。以后改标题不影响别人收藏的地址，改文件名就会。
 
 新文章可以从这份最小示例开始，保存为 `content/posts/queue-notes.md`。
 
@@ -63,13 +72,17 @@ translations:
 
 沿着这条路径，有三个地方值得打开看看。
 
-1. **正文**。`src/lib/posts.ts` 的 `getPostData` 调用 remark 和 remark-html 把 Markdown 转成 HTML。你写的两个井号，在浏览器里就成了二级标题。
+1. **正文**。`src/lib/article.ts` 中的 `parseArticle` 用 remark 解析 Markdown，再转换并清理节点。你写的两个井号，在浏览器里就成了二级标题。
 2. **首页数字**。`src/app/[locale]/page.tsx` 读取文章列表，按文章数和分类统计。刚才的示例属于 `leetcode`，所以文章总数和算法文章数会各加一。英文译文放在单独的目录，不会重复计数。
 3. **界面文字**。next-intl 负责按钮和导航的翻译，文案放在 `messages/zh.json` 和 `messages/en.json`。想改“开始阅读”，去这里找。想改文章标题，回到原稿的文件头。
 
 TypeScript 可以检查页面拿到的数据类型，但我在 Markdown 里把日期写成 `2026-02-30` 时，真正拦住它的是 `src/lib/post-schema.ts` 里的日期校验。看到 `Invalid metadata`，先看报错里的文件名，再查日期和分类拼写。
 
-## 想换成自己的样子
+## 把示例换成自己的网站
+
+先在 `messages/zh.json` 和 `messages/en.json` 修改 `home.title`、`home.subtitle` 和 `home.footer`。刷新首页，对照浏览器标签、主标题、页脚和 RSS 频道标题。改站名后，同步更新 `tests/smoke.mjs` 里两个首页的预期标题。
+
+再检查 `src/components/Header.tsx`、`src/app/[locale]/HomeContent.tsx` 和 `src/app/[locale]/about/page.tsx` 中的 GitHub 链接。换上自己的头像和简介，逐个点击确认跳转到了你的主页。下文的 `GITHUB_USERNAME` 只控制提交记录的数据来源。
 
 页面样式用 Tailwind CSS 4。默认是深色背景和粉色强调色，调色盘会把选择保存到当前浏览器。想看手写签名和首页曲线如何跟着主题变色，可以接着读[用 AI 改造个人博客](/zh/blog/ai-assisted-blog-redesign)。
 
@@ -77,7 +90,7 @@ TypeScript 可以检查页面拿到的数据类型，但我在 Markdown 里把�
 
 ## 部署前，哪些值需要自己填？
 
-部署到 Vercel 时，我把 `NEXT_PUBLIC_SITE_URL` 设为 `https://next-blog-iota-wine.vercel.app`，让 RSS 和页面元数据指向线上域名。未配置时回退到 `http://localhost:3000`。
+在部署平台设置 `NEXT_PUBLIC_SITE_URL`，填入自己的站点地址，例如 `https://blog.example.com`，让 RSS 和页面元数据指向你的域名。未配置时回退到 `http://localhost:3000`。
 
 [提交记录](/zh/commits)单独读取 GitHub 公开事件。服务端的 `GITHUB_USERNAME` 默认是 `Mutter45`，可选的 `GITHUB_TOKEN` 用于提高 API 请求额度。这部分最多取最近 20 次公开推送各自的末次提交，所以一次推送包含五个提交，页面也只会采样其中一个。令牌只放在服务端或对应的 Secrets 中。
 

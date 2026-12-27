@@ -28,9 +28,9 @@
 
 ### 精选文章
 
-**[把 Mutter 博客跑起来](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)** · [EN](https://next-blog-iota-wine.vercel.app/en/blog/getting-started-with-mutter) · [仓库版](content/posts/getting-started-with-mutter.md)
+**[把整个项目跑起来](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)** · [EN](https://next-blog-iota-wine.vercel.app/en/blog/getting-started-with-mutter) · [仓库版](content/posts/getting-started-with-mutter.md)
 
-从本地启动到发布第一篇双语文章，跟着示例改一遍自己的博客。
+用四条命令启动完整的 Next.js 博客，逐页验证功能，再换上自己的站名、文章和 GitHub 账号。
 
 **[早上九点，为什么榜单还是昨天的？](https://next-blog-iota-wine.vercel.app/zh/blog/how-mutter-works)** · [EN](https://next-blog-iota-wine.vercel.app/en/blog/how-mutter-works)
 
@@ -40,7 +40,7 @@
 
 <!-- posts:start -->
 
-- `2026-12-25`　[把 Mutter 博客跑起来：从本地启动到发布第一篇文章](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)
+- `2026-12-25`　[把整个项目跑起来：从本地预览到发布第一篇双语文章](https://next-blog-iota-wine.vercel.app/zh/blog/getting-started-with-mutter)
 - `2026-12-25`　[早上九点，为什么榜单还是昨天的？](https://next-blog-iota-wine.vercel.app/zh/blog/how-mutter-works)
 - `2026-12-23`　[用 AI 改造个人博客：从界面迭代到动态签名](https://next-blog-iota-wine.vercel.app/zh/blog/ai-assisted-blog-redesign)
 
