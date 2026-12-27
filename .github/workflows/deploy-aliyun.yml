@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: aliyun-next-blog
   cancel-in-progress: false
@@ -13,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Verify server and trigger restricted main deployment
         env:
           KEY: ${{ secrets.ALIYUN_BLOG_SSH_KEY }}
@@ -25,6 +29,7 @@ jobs:
           printf '%s\n' "${KEY:?Missing ALIYUN_BLOG_SSH_KEY}" > "$dir/key"
           host=47.93.147.133
           echo "$host ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMYpCs/ZgZ1vuRhhrNCuzfv7UOcUHDvH+AnESQu1J4CI" > "$dir/known_hosts"
-          ssh -o ConnectionAttempts=3 -T -i "$dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+          git rev-list --objects "$GITHUB_SHA" | cut -d' ' -f1 | git pack-objects --stdout > "$dir/objects.pack"
+          { echo "$GITHUB_SHA"; cat "$dir/objects.pack"; } | ssh -o ConnectionAttempts=3 -T -i "$dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$dir/known_hosts" -o ConnectTimeout=20 -o ServerAliveInterval=30 \
             "admin@$host" deploy-main
