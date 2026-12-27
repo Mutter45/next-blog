@@ -1,0 +1,33 @@
+name: Deploy to Aliyun
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: aliyun-next-blog
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Mutter45/next-blog'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Verify server and trigger restricted main deployment
+        env:
+          KEY: ${{ secrets.ALIYUN_BLOG_SSH_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "${KEY:?Missing ALIYUN_BLOG_SSH_KEY}" > "$dir/key"
+          host=47.93.147.133
+          ssh-keyscan -T 15 -t ed25519 "$host" > "$dir/known_hosts"
+          test "$(wc -l < "$dir/known_hosts")" -eq 1
+          fingerprint=$(awk '{print $3}' "$dir/known_hosts" | base64 -d | sha256sum | cut -d' ' -f1)
+          test "$fingerprint" = 7b6a254912bb4730640cb18b5fb0db7248ca44211db740560624be01fce92bdb
+          ssh -T -i "$dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$dir/known_hosts" -o ConnectTimeout=20 -o ServerAliveInterval=30 \
+            "admin@$host" deploy-main
