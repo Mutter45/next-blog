@@ -9,7 +9,9 @@ export function mailEnabled() {
   const e = process.env
   return (
     !e.VERCEL &&
-    e.BLOG_ORIGIN === 'https://mutter.beauty' &&
+    (e.BLOG_ORIGIN === 'https://mutter.beauty' ||
+      (e.NODE_ENV === 'development' &&
+        /^http:\/\/(127\.0\.0\.1|localhost):[0-9]+$/.test(e.BLOG_ORIGIN ?? ''))) &&
     !!e.RESEND_API_KEY &&
     !!e.BLOG_MAIL_FROM &&
     (e.BLOG_MAIL_KEY?.length ?? 0) >= 32
@@ -133,7 +135,7 @@ export async function emailLogin(req: NextRequest, db: NodePgDatabase) {
   const res = reply(200)
   res.cookies.set('blog_session', token, {
     httpOnly: true,
-    secure: true,
+    secure: process.env.BLOG_ORIGIN?.startsWith('https://'),
     sameSite: 'lax',
     path: '/',
     maxAge: 604800,

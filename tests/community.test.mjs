@@ -108,4 +108,13 @@ test('GitHub session and persistent article interactions', async (t) => {
   assert.equal((await call(like, 'slug=a', cn)).status, 200)
   assert.equal((await call({ type: 'logout' }, 'slug=a', cn)).status, 200)
   assert.equal((await call(like, 'slug=a', cn)).status, 401)
+
+  Object.assign(process.env, { BLOG_ORIGIN: origin, NODE_ENV: 'development' })
+  const local = { email: 'local@example.com' }
+  assert.equal((await call(local, 'slug=a&email=1')).status, 200)
+  const signed = await call({ ...local, code }, 'slug=a&email=1')
+  assert.equal(signed.status, 200)
+  assert.ok(!signed.cookies.get('blog_session').secure)
+  Object.assign(process.env, { NODE_ENV: 'production' })
+  assert.equal((await call(local, 'slug=a&email=1')).status, 404)
 })

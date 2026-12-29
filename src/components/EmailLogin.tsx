@@ -10,7 +10,7 @@ export default function EmailLogin({ endpoint }: { endpoint: string }) {
     'min-w-0 w-full rounded-xl border border-border bg-muted px-3 py-2 focus:outline-primary'
   return (
     <details className="mt-4 text-sm">
-      <summary className="cursor-pointer font-semibold text-primary">
+      <summary className="inline-flex cursor-pointer list-none rounded-full bg-muted px-5 py-3 text-sm font-semibold hover:text-primary">
         {en ? 'Sign in with email' : '用邮箱验证码登录'}
       </summary>
       <form
