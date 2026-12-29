@@ -50,11 +50,11 @@
 
 <!-- trending:start -->
 
-[2026-12-28](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-28) · 按当日新增 Star 排名
+[2026-12-29](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-29) · 按当日新增 Star 排名
 
-1. [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)　**+1,913 ★**
-2. [Thysrael/Horizon](https://github.com/Thysrael/Horizon)　**+1,579 ★**
-3. [HeyPuter/everything](https://github.com/HeyPuter/everything)　**+1,529 ★**
+1. [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)　**+2,232 ★**
+2. [Thysrael/Horizon](https://github.com/Thysrael/Horizon)　**+1,853 ★**
+3. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)　**+1,546 ★**
 
 <!-- trending:end -->
 
