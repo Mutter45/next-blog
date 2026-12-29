@@ -1,4 +1,21 @@
 {
+  "community": {
+    "title": "Comments",
+    "like": "Like",
+    "liked": "Liked",
+    "loading": "Loading comments…",
+    "login": "Sign in with GitHub to like or comment",
+    "logout": "Sign out",
+    "prompt": "Share your thoughts…",
+    "send": "Post comment",
+    "empty": "No comments yet.",
+    "readonly": "Sign-in is temporarily unavailable.",
+    "offline": "Comments and likes are temporarily unavailable.",
+    "expired": "Session expired. Please sign in again.",
+    "failed": "Something went wrong. Please try again.",
+    "slow": "Please wait 10 seconds between comments.",
+    "more": "Show more comments"
+  },
   "nav": {
     "menu": "Navigation menu",
     "home": "Home",

@@ -1,0 +1,17 @@
+# 文章评论与点赞
+
+中英文文章共用 slug。GitHub 数字 ID 用于去重，公开显示发表评论时的账号名。会话有效期七天，数据库只保存会话令牌摘要。
+
+## 阿里云单机配置
+
+1. 在博客主机准备专用 PostgreSQL 数据库和非超级用户。只监听回环地址，使用密码认证，不对公网开放 5432。先备份已有数据库。迁移账号需要在专用库建表和创建迁移记录 schema 的权限。
+2. 在服务端环境配置以下变量。请勿将真实值写入仓库、客户端变量或构建日志。
+   - `BLOG_DATABASE_URL` 形如 `postgresql://blog:URL编码的密码@127.0.0.1:5432/blog`
+   - `BLOG_ORIGIN` 为浏览器访问的 HTTPS 源，不带末尾斜杠。反向代理需保留 Origin，禁用 /api/community 缓存，限制请求体大小并避免记录 OAuth 回调查询串。
+   - `BLOG_GITHUB_ID` 和 `BLOG_GITHUB_SECRET` 来自 GitHub OAuth App。回调 URL 为 `BLOG_ORIGIN` 后接 `/api/community`。本地调试使用单独的应用和 http://localhost:3000。
+3. 在已注入数据库变量的发布环境安装含开发依赖的项目依赖，执行 `npm run db:migrate`，再启动新版本。运行账号需要相应表的读写权限。Drizzle Kit 从进程环境读取连接串。变更表定义后执行 `npm run db:generate` 并复核迁移。不要在请求期间建表。
+4. 验证匿名读取和未登录写入分别返回 200、401，然后验证登录、重复点赞、评论和退出。若使用多台应用服务器，所有实例需连接同一个数据库。未配置 OAuth 时只能读取，数据库不可用时正文仍可访问。
+
+## 隔离测试
+
+将 `BLOG_TEST_DATABASE_URL` 指向本机专用测试库，执行 `npm run test:community`。测试创建随机 schema，执行两次迁移并在结束时清理。只模拟 GitHub 的两次网络响应。不要使用生产库。

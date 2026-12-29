@@ -1,3 +1,4 @@
+import Community from '@/components/Community'
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime'
 import { parseArticle, readingLinks } from '@/lib/article'
@@ -104,6 +105,7 @@ export default function BlogArticle({ post, posts }: BlogPostProps) {
         )}
         <Reader sections={sections}>{content}</Reader>
         <footer className="mx-auto mt-14 max-w-4xl space-y-9 border-t border-border pt-8">
+          <Community key={post.slug} slug={post.slug} />
           {(older || newer) && (
             <nav aria-label={t('navigation')} className="grid gap-4 sm:grid-cols-2">
               {(

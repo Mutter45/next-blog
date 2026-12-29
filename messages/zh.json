@@ -1,4 +1,21 @@
 {
+  "community": {
+    "title": "评论",
+    "like": "点赞",
+    "liked": "已赞",
+    "loading": "正在加载评论…",
+    "login": "用 GitHub 登录后点赞或评论",
+    "logout": "退出登录",
+    "prompt": "写下你的想法…",
+    "send": "发表评论",
+    "empty": "还没有评论。",
+    "readonly": "暂时无法登录。",
+    "offline": "评论和点赞暂时不可用。",
+    "expired": "登录已过期，请重新登录。",
+    "failed": "操作未完成，请稍后重试。",
+    "slow": "发得有点快，请等 10 秒再试。",
+    "more": "查看更多评论"
+  },
   "nav": {
     "menu": "导航菜单",
     "home": "首页",
