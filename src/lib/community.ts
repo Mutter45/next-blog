@@ -5,6 +5,7 @@ import { Pool } from 'pg'
 import { randomBytes, createHash } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server.js'
 import { z } from 'zod'
+import { communityDatabaseUrl } from './community-env'
 
 const nonce = () => randomBytes(32).toString('base64url')
 const hash = (value: string) => createHash('sha256').update(value).digest('base64url')
@@ -75,12 +76,8 @@ const action = z.discriminatedUnion('type', [
 
 export async function community(req: NextRequest, slugs: string[]) {
   try {
-    const {
-      BLOG_ORIGIN: origin,
-      BLOG_DATABASE_URL: url,
-      BLOG_GITHUB_ID: id,
-      BLOG_GITHUB_SECRET: secret,
-    } = process.env
+    const { BLOG_ORIGIN: origin, BLOG_GITHUB_ID: id, BLOG_GITHUB_SECRET: secret } = process.env
+    const url = communityDatabaseUrl(process.env)
     const secure = origin?.startsWith('https://')
     if (
       !origin ||

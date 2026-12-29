@@ -12,6 +12,13 @@
 3. 在已注入数据库变量的发布环境安装含开发依赖的项目依赖，执行 `npm run db:migrate`，再启动新版本。运行账号需要相应表的读写权限。Drizzle Kit 从进程环境读取连接串。变更表定义后执行 `npm run db:generate` 并复核迁移。不要在请求期间建表。
 4. 验证匿名读取和未登录写入分别返回 200、401，然后验证登录、重复点赞、评论和退出。若使用多台应用服务器，所有实例需连接同一个数据库。未配置 OAuth 时只能读取，数据库不可用时正文仍可访问。
 
+## Vercel 国外站配置
+
+- 连接独立的 Neon PostgreSQL，集成为 Production 注入 `DATABASE_URL` 和 `DATABASE_URL_UNPOOLED`；不使用阿里云连接串，不开放北京服务器数据库端口。请启用 Vercel 系统环境变量。
+- Production 单独配置 `BLOG_ORIGIN` 为国外站 HTTPS 源，以及回调 URL 对应的专用 GitHub OAuth App 的 `BLOG_GITHUB_ID`、`BLOG_GITHUB_SECRET`。真实凭据只存 Vercel 环境变量。
+- Vercel 构建成功后由 `scripts/vercel-build.sh` 在 Production 执行 Drizzle 迁移（优先直连连接串）；预览或未连接数据库时跳过。迁移失败不发布新版本。
+- 国内、国外数据库独立，评论和点赞不会自动同步。中英文文章在各自部署中仍共用同一 slug。
+
 ## 隔离测试
 
 将 `BLOG_TEST_DATABASE_URL` 指向本机专用测试库，执行 `npm run test:community`。测试创建随机 schema，执行两次迁移并在结束时清理。只模拟 GitHub 的两次网络响应。不要使用生产库。
