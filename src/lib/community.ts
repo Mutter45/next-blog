@@ -1,3 +1,4 @@
+import { emailLogin, mailEnabled } from './mail-login'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { and, desc, eq, gt, lt, lte } from 'drizzle-orm'
 import { sessions, comments, likes, limits } from './community-schema'
@@ -158,6 +159,7 @@ export async function community(req: NextRequest, slugs: string[]) {
     const write = req.method === 'POST'
     if (write && req.headers.get('origin') !== origin) return error(403)
     const db = database(url)
+    if (query.has('email')) return await emailLogin(req, db)
     const token = hash(req.cookies.get('blog_session')?.value ?? '')
     const [user] = await db
       .select()
@@ -218,6 +220,7 @@ export async function community(req: NextRequest, slugs: string[]) {
     ])
     return json({
       auth,
+      emailAuth: mailEnabled(),
       login: user?.login ?? null,
       likes: total,
       liked: Boolean(liked),

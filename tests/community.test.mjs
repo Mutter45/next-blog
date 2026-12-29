@@ -76,4 +76,36 @@ test('GitHub session and persistent article interactions', async (t) => {
   const guest = await (await call()).json()
   assert.equal(guest.login, null)
   assert.equal(guest.comments[0].body, comment.body)
+
+  const cn = 'https://mutter.beauty'
+  Object.assign(process.env, {
+    BLOG_ORIGIN: cn,
+    RESEND_API_KEY: 'fake',
+    BLOG_MAIL_FROM: 'login@example.com',
+    BLOG_MAIL_KEY: randomBytes(32).toString('hex'),
+    VERCEL: '1',
+  })
+  const send = { email: 'reader@example.com' }
+  const mail = (body) => call(body, 'slug=a&email=1', cn)
+  assert.equal((await mail(send)).status, 404)
+  delete process.env.VERCEL
+  let code
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    assert.equal(url, 'https://api.resend.com/emails')
+    code = JSON.parse(opts.body).text.match(/[0-9]{6}/)[0]
+    return Response.json({ id: 'test' })
+  })
+  assert.equal((await mail(send)).status, 200)
+  assert.equal((await mail(send)).status, 429)
+  assert.equal((await mail({ ...send, code: code === '000000' ? '111111' : '000000' })).status, 401)
+  const verify = { ...send, code, name: '读者' }
+  const attempts = await Promise.all([mail(verify), mail(verify)])
+  assert.deepEqual(attempts.map((r) => r.status).sort(), [200, 401])
+  cookie = 'blog_session=' + attempts.find((r) => r.ok).cookies.get('blog_session').value
+  const thread = await (await call(comment, 'slug=a', cn)).json()
+  assert.match(thread.login, /^~读者#/)
+  assert.equal(JSON.stringify(thread).includes(send.email), false)
+  assert.equal((await call(like, 'slug=a', cn)).status, 200)
+  assert.equal((await call({ type: 'logout' }, 'slug=a', cn)).status, 200)
+  assert.equal((await call(like, 'slug=a', cn)).status, 401)
 })

@@ -22,3 +22,9 @@
 ## 隔离测试
 
 将 `BLOG_TEST_DATABASE_URL` 指向本机专用测试库，执行 `npm run test:community`。测试创建随机 schema，执行两次迁移并在结束时清理。只模拟 GitHub 的两次网络响应。不要使用生产库。
+
+## 国内站邮箱登录
+
+仅在国内服务进程设置 BLOG_ORIGIN=https://mutter.beauty、RESEND_API_KEY（限定发信域名的发送权限）、BLOG_MAIL_FROM（已验证发件地址）、BLOG_MAIL_KEY（独立随机密钥，至少 32 字节，长期保存，变更会影响已有邮箱身份）。先执行迁移。Vercel 或缺配置时关闭。反向代理要覆盖 X-Real-IP 并限制请求体。邮箱标识只存 HMAC，负数用户 ID 为邮箱账号保留。
+
+使用独立 Resend 免费账号，不升级。每 24 小时最多预留 80 次，每 IP 每小时 12 次，每邮箱每天 8 次，重发间隔 60 秒。失败请求也计数。验证码 5 分钟失效，最多 5 次尝试。发信地址及验证码由 Resend 处理。勿记录请求正文或凭据。

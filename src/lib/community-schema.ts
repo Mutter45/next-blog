@@ -36,3 +36,19 @@ export const limits = pgTable('comment_limits', {
   uid: uid().primaryKey(),
   lastPost: time('last_post'),
 })
+export const mailUsers = pgTable('mail_users', {
+  id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+  address: text('address_hash').unique().notNull(),
+  name: text('name').notNull(),
+})
+export const codes = pgTable('mail_codes', {
+  address: text('address_hash').primaryKey(),
+  digest: text('digest').notNull(),
+  expires: time('expires'),
+  attempts: bigint('attempts', { mode: 'number' }).notNull(),
+})
+export const quotas = pgTable('mail_quotas', {
+  key: text('key').primaryKey(),
+  count: bigint('count', { mode: 'number' }).notNull(),
+  expires: time('expires'),
+})

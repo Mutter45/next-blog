@@ -1,11 +1,13 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import EmailLogin from './EmailLogin'
 import Image from 'next/image'
 import { Heart } from 'lucide-react'
 
 type Thread = {
   auth: boolean
+  emailAuth: boolean
   login: string | null
   likes: number
   liked: boolean
@@ -17,6 +19,18 @@ const button =
 
 function Profile({ login }: { login: string }) {
   const [broken, setBroken] = useState(false)
+  if (login.startsWith('~'))
+    return (
+      <span className="inline-flex items-center gap-2 break-all">
+        <span
+          aria-hidden="true"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-primary"
+        >
+          {login.slice(1, 2).toUpperCase()}
+        </span>
+        {login.slice(1)}
+      </span>
+    )
   const url = 'https://github.com/' + encodeURIComponent(login)
   return (
     <a
@@ -259,6 +273,7 @@ export default function Community({ slug }: { slug: string }) {
           ) : (
             <p className="text-secondary">{t('readonly')}</p>
           )}
+          {!data.login && data.emailAuth && <EmailLogin endpoint={endpoint} />}
           {data.comments.length === 0 && <p className="text-secondary">{t('empty')}</p>}
           <ol aria-live="polite">
             {data.comments.map((c) => (
