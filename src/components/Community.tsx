@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { Heart } from 'lucide-react'
 
 type Thread = {
@@ -13,6 +14,83 @@ type Thread = {
 }
 const button =
   'rounded-full bg-muted px-4 py-2 text-sm font-medium hover:text-primary disabled:opacity-60'
+
+function Profile({ login }: { login: string }) {
+  const [broken, setBroken] = useState(false)
+  const url = 'https://github.com/' + encodeURIComponent(login)
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-w-0 items-center gap-2 font-semibold hover:text-primary hover:underline"
+    >
+      <span
+        className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-muted text-primary ring-1 ring-border"
+        aria-hidden="true"
+      >
+        {broken ? (
+          login.charAt(0).toUpperCase()
+        ) : (
+          <Image
+            unoptimized
+            src={url + '.png?size=80'}
+            alt=""
+            width={36}
+            height={36}
+            referrerPolicy="no-referrer"
+            onError={() => setBroken(true)}
+          />
+        )}
+      </span>
+      <span className="break-all">@{login}</span>
+    </a>
+  )
+}
+
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return
+  const layer = document.createElement('div')
+  layer.setAttribute('aria-hidden', 'true')
+  layer.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999'
+  document.body.append(layer)
+  const colors = ['#ff629c', '#ffc83d', '#52d6bb', '#ac84ff', '#52baff', '#ff8555']
+  for (let i = 0; i < (innerWidth < 600 ? 76 : 144); i++) {
+    const bit = document.createElement('i'),
+      side = i % 2 ? 1 : -1
+    bit.style.cssText =
+      'position:absolute;left:' +
+      (side === 1 ? 8 : 92) +
+      '%;bottom:12%;width:9px;height:15px;border-radius:' +
+      (i % 3 ? '2px' : '50%') +
+      ';background:' +
+      colors[Math.floor(Math.random() * colors.length)]
+    layer.append(bit)
+    const dx = side * (0.05 + Math.random() * 0.94) * innerWidth,
+      h = (0.38 + Math.random() * 0.68) * innerHeight,
+      spin = 360 + Math.random() * 900
+    bit.animate(
+      Array.from({ length: 31 }, (_, j) => {
+        const t = j / 30
+        return {
+          transform:
+            'translate(' +
+            dx * (1 - Math.pow(1 - t, 2)) +
+            'px,' +
+            (4 * h * t * (t - 1) + innerHeight * 0.17 * t) +
+            'px) rotate(' +
+            spin * t +
+            'deg) rotateY(' +
+            spin * 2 * t +
+            'deg)',
+          opacity: Math.min(1, (1 - t) * 5),
+        }
+      }),
+      { duration: 1500 + Math.random() * 700, delay: Math.random() * 180, fill: 'both' },
+    )
+  }
+  window.setTimeout(() => layer.remove(), 2450)
+}
 
 export default function Community({ slug }: { slug: string }) {
   const t = useTranslations('community')
@@ -38,6 +116,39 @@ export default function Community({ slug }: { slug: string }) {
       })
     return () => controller.abort()
   }, [endpoint])
+  useEffect(() => {
+    if (!data || busy) return
+    const controller = new AbortController()
+    let pending = false
+    const timer = window.setInterval(async () => {
+      const rect = document.getElementById('community')?.getBoundingClientRect()
+      if (pending || document.hidden || !rect || rect.top > innerHeight || rect.bottom < 0) return
+      pending = true
+      try {
+        const r = await fetch(endpoint, { signal: controller.signal })
+        if (!r.ok) return
+        const next: Thread = await r.json()
+        if (controller.signal.aborted) return
+        const latest = data.comments[0]?.id ?? 0
+        const incoming = next.comments.filter((c) => c.id > latest)
+        if (!incoming.length) return
+        if (next.comments.some((c) => c.id === latest)) {
+          next.comments = [...incoming, ...data.comments]
+          next.more = data.more
+        }
+        setData(next)
+        if (incoming.some((c) => c.login !== data.login)) celebrate()
+      } catch {
+        /* Keep the current thread during transient network failures. */
+      } finally {
+        pending = false
+      }
+    }, 20000)
+    return () => {
+      controller.abort()
+      window.clearInterval(timer)
+    }
+  }, [busy, data, endpoint])
   async function update(type: 'comment' | 'like' | 'logout' | 'more') {
     if (!data || busy) return
     setBusy(true)
@@ -65,6 +176,7 @@ export default function Community({ slug }: { slug: string }) {
       if (more) next.comments = [...data.comments, ...next.comments]
       setData(next)
       if (type === 'comment') setDraft('')
+      if (type === 'comment' || (type === 'like' && !data.liked && next.liked)) celebrate()
     } catch {
       setError('failed')
     } finally {
@@ -107,7 +219,7 @@ export default function Community({ slug }: { slug: string }) {
               }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="break-all">@{data.login}</span>
+                <Profile key={data.login} login={data.login} />
                 <button
                   className={button}
                   type="button"
@@ -152,7 +264,7 @@ export default function Community({ slug }: { slug: string }) {
             {data.comments.map((c) => (
               <li className="border-t border-border py-4" key={c.id}>
                 <div className="flex flex-wrap gap-2 items-center justify-between">
-                  <strong className="break-all">@{c.login}</strong>
+                  <Profile login={c.login} />
                   <time className="text-sm text-secondary" dateTime={c.created}>
                     {new Date(c.created).toLocaleString(locale)}
                   </time>
