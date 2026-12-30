@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-30",
+  "capturedAt": "2026-12-30T01:00:24.058Z",
+  "projects": [
+    {
+      "repo": "BitterSecurity/Decepticon",
+      "growth": 2508,
+      "stars": 30409,
+      "language": "Python",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "reason": "项目展示了 AI 驱动的自动化红队流程，且开放源码、可通过 Docker 直接运行，适合作为学习自主攻击流水线和语言图技术的案例。",
+      "summary": "Decepticon 是一个面向红队的自主攻击代理，提供基于 Docker‑Compose 的 CLI 环境，能够自动执行渗透任务并生成报告。",
+      "highlights": "项目目前以 Python 实现并使用 langgraph，计划迁移至 Rust 与 Quantum Agent；通过 Docker‑Compose 启动 quantum‑agent 与 server，支持模型配置和交互式命令行。",
+      "audience": "红队安全工程师、渗透测试人员及对自动化攻击框架感兴趣的安全研究者，适用于需要在本地或容器中快速部署红队工具的场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "0x0funky/agent-sprite-forge",
+      "growth": 2086,
+      "stars": 13039,
+      "language": "Python",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "reason": "展示了 AI 在游戏资源全链路生成的可行性，可快速产出高质量素材，值得学习其工作流与模型协作方式。",
+      "summary": "将自然语言请求转化为 2D 游戏美术（角色、动作、地图等），可直接在浏览器中运行游戏。",
+      "highlights": "使用多模型 AI（Claude、Codex、Grok、Antigravity）协同生成代码与像素艺术，只需一份 AI 订阅，无需额外 API 密钥。",
+      "audience": "游戏开发者、创意策划、教育培训及想快速原型化 2D 游戏的爱好者，尤其适用于跨语言团队。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "thisnick/agent-wechat",
+      "growth": 1877,
+      "stars": 5139,
+      "language": "Rust",
+      "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+      "reason": "通过纯 Rust 实现免维护协议层，避免官方更新破坏，提供完整 API 与插件，适合自动化与 AI 集成，值得尝试。",
+      "summary": "提供无需官方客户端的桌面、CLI、HTTP API 和 AI 代理的开源微信客户端，实现全功能消息、通话、朋友圈等。",
+      "highlights": "使用 Rust 直接实现微信协议，统一后端支持桌面 UI、`wx` 命令行、WebSocket API 与 OpenClaw 插件，可在 Rust、Wasm、Node.js 中嵌入。",
+      "audience": "需要在桌面、脚本或 AI 代理中使用微信的开发者、自动化工程师以及对跨平台兼容有需求的用户。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "growth": 1676,
+      "stars": 130266,
+      "language": "Python",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "reason": "项目开源 MIT，零费用本地部署，覆盖多语言平台，降低爬取门槛，是学习跨平台数据获取的实用案例。",
+      "summary": "Agent Reach 为 AI 提供跨平台互联网读取能力，支持小红书、B站、YouTube、Reddit 等 14+ 渠道，让模型直接获取结构化内容。",
+      "highlights": "通过本地或云端 CLI，使用自然语言调用平台 API，免编程抓取搜索、视频字幕、评论等，登录信息仅保存在本机。",
+      "audience": "开发者、AI Agent 使用者及内容研究者，适用于需要实时网络数据的聊天机器人、编程助手和信息聚合场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "Thysrael/Horizon",
+      "growth": 1197,
+      "stars": 23792,
+      "language": "Python",
+      "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+      "reason": "项目提供可配置的评分体系和多渠道推送，且支持自定义摘要模板，适合想要尝试 AI 自动化新闻聚合并学习自定义内容处理的开发者和终端用户。",
+      "summary": "Horizon 用 AI 自动收集、过滤、去重多源新闻，生成中英双语每日简报，帮助用户在信息噪声中快速获取有价值的内容。",
+      "highlights": "通过自定义的 Processing Profiles（0‑10 评分规则）对 RSS、Hacker News、Reddit、Telegram、X、GitHub 等来源进行评分、去重并生成 Markdown/JSON 格式的摘要，可输出至邮件、WeChat、Webhook 等渠道。",
+      "audience": "信息过载的技术爱好者、工程师、金融从业者以及需要多语言新闻摘要的个人或团队，适用于日常信息获取和专题深度阅读。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "growth": 1134,
+      "stars": 360813,
+      "language": "Shell",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "reason": "技能实现了快速安装、模型无关且易于定制，针对常见的 AI 误解和冗余问题提供交互式对齐方案，值得在实际项目中尝试以提升 AI 辅助编码的效率和可靠性。",
+      "summary": "提供一套可在任意代码生成模型上使用的轻量、可组合的工程师工作流技能，帮助开发者在使用 AI 编码助手时避免误解和冗余输出。",
+      "highlights": "通过 shell 插件将可编辑脚本复制到项目中，运行 `/setup-matt-pocock-skills` 配置 issue tracker、标签和文档路径；提供 `/grill-me`、`/grill-with-docs` 等指令，引导 AI 主动提问以对齐需求，减少冗长输出。",
+      "audience": "日常使用 Claude、Codex、GitHub Copilot、Gemini 等 AI 编码助手的软件工程师，尤其是关注开发流程控制和需求对齐的团队。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "HeyPuter/everything",
+      "growth": 692,
+      "stars": 17512,
+      "language": "JavaScript",
+      "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "reason": "可在统一代码库中学习完整软件体系，省去商业授权费用，且项目仍在早期，值得关注。",
+      "summary": "Everything 项目旨在从零重新实现并开源常用办公、协作、创意、工程等软件，以提供免费替代方案。",
+      "highlights": "采用单一 mono‑repo，基于 Node.js 22+，分别实现表格、文档、会议、绘图等多类应用的核心功能。",
+      "audience": "对开源软件感兴趣的个人、企业以及需要自建替代工具的开发者和团队。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "growth": 561,
+      "stars": 133023,
+      "language": "Rust",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "reason": "无需 API Key，规则本地运行，可在已有项目中即时提升页面一致性和可用性，适合作为 AI 设计流水线的质量把关工具。",
+      "summary": "Impeccable 为 AI 代码生成的前端页面提供设计审查与改进，自动检测并纠正常见的视觉和可用性问题。",
+      "highlights": "通过 63 条确定性规则实现 slop 检测，提供 `critique` 与 `audit` 命令评分可用性、可访问性等，并可用 `bolder`、`quieter` 等指令微调设计。",
+      "audience": "前端开发者、使用 AI 生成 UI 的团队以及需要快速保证设计质量的产品经理。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "growth": 390,
+      "stars": 277517,
+      "language": "Python",
+      "description": "The agent that grows with you",
+      "reason": "提供跨平台、模型自由、自动记忆与技能进化，且支持低成本部署和可扩展的并行子代理，值得尝试。",
+      "summary": "Hermes Agent 是一个自我改进的 AI 助手，能够记忆偏好、搜索历史对话并将复杂任务转化为可复用技能。",
+      "highlights": "通过可切换模型、全终端 UI、跨平台网关、记忆检索与自动技能生成，实现无代码模型切换和并行子代理工作流。",
+      "audience": "需要在本地或服务器上运行 AI 助手的开发者、研究者以及希望在聊天平台、CLI 中使用 AI 的个人用户。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "shinyobjectz/raea",
+      "growth": 295,
+      "stars": 7802,
+      "language": "TypeScript",
+      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+      "reason": "项目把 AI 生成的前端代码直接转为可渲染的资产，省去手工实现环节，且开源免费，可自行部署实验新特性。",
+      "summary": "raea 是一个渲染引擎，用户通过聊天让 AI 编写 React/TypeScript 代码生成视频、动效、3D 场景或游戏，并在本地 GPU 上渲染。",
+      "highlights": "使用 Rust+Bevy 实现跨平台渲染，前端代码由 AI 自动生成，提供聊天交互、时间线编辑、场景漫游等 UI，支持本地搜索与低功耗运行。",
+      "audience": "适合需要快速原型化视觉内容的创作者、游戏开发者以及希望把 AI 生成代码直接渲染的技术爱好者。",
+      "analysisModel": "openai/gpt-oss-120b"
+    }
+  ],
+  "ai": [
+    {
+      "repo": "0x0funky/agent-sprite-forge",
+      "growth": 2086,
+      "stars": 13039,
+      "language": "Python",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "reason": "展示了 AI 在游戏资源全链路生成的可行性，可快速产出高质量素材，值得学习其工作流与模型协作方式。",
+      "summary": "将自然语言请求转化为 2D 游戏美术（角色、动作、地图等），可直接在浏览器中运行游戏。",
+      "highlights": "使用多模型 AI（Claude、Codex、Grok、Antigravity）协同生成代码与像素艺术，只需一份 AI 订阅，无需额外 API 密钥。",
+      "audience": "游戏开发者、创意策划、教育培训及想快速原型化 2D 游戏的爱好者，尤其适用于跨语言团队。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "thisnick/agent-wechat",
+      "growth": 1877,
+      "stars": 5139,
+      "language": "Rust",
+      "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+      "reason": "通过纯 Rust 实现免维护协议层，避免官方更新破坏，提供完整 API 与插件，适合自动化与 AI 集成，值得尝试。",
+      "summary": "提供无需官方客户端的桌面、CLI、HTTP API 和 AI 代理的开源微信客户端，实现全功能消息、通话、朋友圈等。",
+      "highlights": "使用 Rust 直接实现微信协议，统一后端支持桌面 UI、`wx` 命令行、WebSocket API 与 OpenClaw 插件，可在 Rust、Wasm、Node.js 中嵌入。",
+      "audience": "需要在桌面、脚本或 AI 代理中使用微信的开发者、自动化工程师以及对跨平台兼容有需求的用户。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "growth": 1676,
+      "stars": 130266,
+      "language": "Python",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "reason": "项目开源 MIT，零费用本地部署，覆盖多语言平台，降低爬取门槛，是学习跨平台数据获取的实用案例。",
+      "summary": "Agent Reach 为 AI 提供跨平台互联网读取能力，支持小红书、B站、YouTube、Reddit 等 14+ 渠道，让模型直接获取结构化内容。",
+      "highlights": "通过本地或云端 CLI，使用自然语言调用平台 API，免编程抓取搜索、视频字幕、评论等，登录信息仅保存在本机。",
+      "audience": "开发者、AI Agent 使用者及内容研究者，适用于需要实时网络数据的聊天机器人、编程助手和信息聚合场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "Thysrael/Horizon",
+      "growth": 1197,
+      "stars": 23792,
+      "language": "Python",
+      "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+      "reason": "项目提供可配置的评分体系和多渠道推送，且支持自定义摘要模板，适合想要尝试 AI 自动化新闻聚合并学习自定义内容处理的开发者和终端用户。",
+      "summary": "Horizon 用 AI 自动收集、过滤、去重多源新闻，生成中英双语每日简报，帮助用户在信息噪声中快速获取有价值的内容。",
+      "highlights": "通过自定义的 Processing Profiles（0‑10 评分规则）对 RSS、Hacker News、Reddit、Telegram、X、GitHub 等来源进行评分、去重并生成 Markdown/JSON 格式的摘要，可输出至邮件、WeChat、Webhook 等渠道。",
+      "audience": "信息过载的技术爱好者、工程师、金融从业者以及需要多语言新闻摘要的个人或团队，适用于日常信息获取和专题深度阅读。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "growth": 561,
+      "stars": 133023,
+      "language": "Rust",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "reason": "无需 API Key，规则本地运行，可在已有项目中即时提升页面一致性和可用性，适合作为 AI 设计流水线的质量把关工具。",
+      "summary": "Impeccable 为 AI 代码生成的前端页面提供设计审查与改进，自动检测并纠正常见的视觉和可用性问题。",
+      "highlights": "通过 63 条确定性规则实现 slop 检测，提供 `critique` 与 `audit` 命令评分可用性、可访问性等，并可用 `bolder`、`quieter` 等指令微调设计。",
+      "audience": "前端开发者、使用 AI 生成 UI 的团队以及需要快速保证设计质量的产品经理。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "shinyobjectz/raea",
+      "growth": 295,
+      "stars": 7802,
+      "language": "TypeScript",
+      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+      "reason": "项目把 AI 生成的前端代码直接转为可渲染的资产，省去手工实现环节，且开源免费，可自行部署实验新特性。",
+      "summary": "raea 是一个渲染引擎，用户通过聊天让 AI 编写 React/TypeScript 代码生成视频、动效、3D 场景或游戏，并在本地 GPU 上渲染。",
+      "highlights": "使用 Rust+Bevy 实现跨平台渲染，前端代码由 AI 自动生成，提供聊天交互、时间线编辑、场景漫游等 UI，支持本地搜索与低功耗运行。",
+      "audience": "适合需要快速原型化视觉内容的创作者、游戏开发者以及希望把 AI 生成代码直接渲染的技术爱好者。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "growth": 280,
+      "stars": 96675,
+      "language": "Go",
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "reason": "具备多模态数据兼容、可视化引用和可控检索深度，可显著降低幻觉并提升生成答案的可信度。",
+      "summary": "RAGFlow 提供面向代理的检索增强生成引擎，帮助将海量非结构化数据转化为可检索、可引用的上下文，提升 LLM 回答质量。",
+      "highlights": "采用模板化分块、知识编译与多步 Agentic Retrieval，支持多种数据源并提供不同思考深度的检索模式。",
+      "audience": "企业研发、AI 产品开发者及需要构建知识库的技术团队，适用于文档检索、业务问答等场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    }
+  ]
+}
