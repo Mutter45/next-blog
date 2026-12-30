@@ -1,4 +1,4 @@
-import { emailLogin, mailEnabled } from './mail-login'
+import { emailLogin, mailEnabled, mailUiPreviewEnabled } from './mail-login'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { and, desc, eq, gt, lt, lte } from 'drizzle-orm'
 import { sessions, comments, likes, limits } from './community-schema'
@@ -220,7 +220,8 @@ export async function community(req: NextRequest, slugs: string[]) {
     ])
     return json({
       auth,
-      emailAuth: mailEnabled(),
+      emailAuth: mailEnabled() || mailUiPreviewEnabled(),
+      emailPreview: !mailEnabled() && mailUiPreviewEnabled(),
       login: user?.login ?? null,
       likes: total,
       liked: Boolean(liked),

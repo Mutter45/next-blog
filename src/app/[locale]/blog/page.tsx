@@ -3,15 +3,12 @@ import { getSortedPostsData } from '@/lib/posts'
 import BlogListClient from './BlogListClient'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  return pageMetadata(
-    locale,
-    '/blog',
-    locale === 'zh' ? '技术博客' : 'Tech Blog',
-    locale === 'zh' ? '技术学习与文章记录' : 'Technical notes and articles',
-  )
+  const t = await getTranslations({ locale, namespace: 'blog' })
+  return pageMetadata(locale, '/blog', t('title'), t('subtitle'))
 }
 
 export default async function BlogPage({

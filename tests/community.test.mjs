@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
-import { comments, likes } from '../src/lib/community-schema.ts'
+import { comments, likes, mailUsers, quotas } from '../src/lib/community-schema.ts'
 import { randomBytes } from 'node:crypto'
 import { Client } from 'pg'
 import { NextRequest } from 'next/server.js'
@@ -90,28 +90,46 @@ test('GitHub session and persistent article interactions', async (t) => {
   assert.equal((await mail(send)).status, 404)
   delete process.env.VERCEL
   let code
+  let emailPayload
   t.mock.method(globalThis, 'fetch', async (url, opts) => {
     assert.equal(url, 'https://api.resend.com/emails')
-    code = JSON.parse(opts.body).text.match(/[0-9]{6}/)[0]
+    emailPayload = JSON.parse(opts.body)
+    code = emailPayload.text.match(/[0-9]{6}/)[0]
     return Response.json({ id: 'test' })
   })
   assert.equal((await mail(send)).status, 200)
+  assert.equal(emailPayload.from, 'Mutter Blog <login@example.com>')
+  assert.equal(emailPayload.subject, 'Mutter｜登录验证码')
+  assert.match(emailPayload.html, /你的登录验证码/)
+  assert.match(emailPayload.html, new RegExp(code))
+  assert.match(emailPayload.html, /5 分钟/)
   assert.equal((await mail(send)).status, 429)
   assert.equal((await mail({ ...send, code: code === '000000' ? '111111' : '000000' })).status, 401)
-  const verify = { ...send, code, name: '读者' }
+  const verify = { ...send, code }
   const attempts = await Promise.all([mail(verify), mail(verify)])
   assert.deepEqual(attempts.map((r) => r.status).sort(), [200, 401])
   cookie = 'blog_session=' + attempts.find((r) => r.ok).cookies.get('blog_session').value
+  const firstUser = (await orm.select().from(mailUsers))[0]
+  assert.match(firstUser.name, /^(奶油小熊|云朵兔兔|桃子熊猫|星星猫咪|软糖狐狸|糯米海獭)\d{2}$/)
   const thread = await (await call(comment, 'slug=a', cn)).json()
-  assert.match(thread.login, /^~读者#/)
+  assert.match(thread.login, /^~(?:奶油小熊|云朵兔兔|桃子熊猫|星星猫咪|软糖狐狸|糯米海獭)\d{2}#/)
   assert.equal(JSON.stringify(thread).includes(send.email), false)
   assert.equal((await call(like, 'slug=a', cn)).status, 200)
   assert.equal((await call({ type: 'logout' }, 'slug=a', cn)).status, 200)
   assert.equal((await call(like, 'slug=a', cn)).status, 401)
 
+  await orm.delete(quotas)
+  assert.equal((await mail(send)).status, 200)
+  const repeatSignIn = await mail({ ...send, code })
+  assert.equal(repeatSignIn.status, 200)
+  const repeatedUser = (await orm.select().from(mailUsers))[0]
+  assert.equal(repeatedUser.id, firstUser.id)
+  assert.equal(repeatedUser.name, firstUser.name)
+
   Object.assign(process.env, { BLOG_ORIGIN: origin, NODE_ENV: 'development' })
   const local = { email: 'local@example.com' }
   assert.equal((await call(local, 'slug=a&email=1')).status, 200)
+  assert.equal(emailPayload.from, 'Mutter_blog <login@example.com>')
   const signed = await call({ ...local, code }, 'slug=a&email=1')
   assert.equal(signed.status, 200)
   assert.ok(!signed.cookies.get('blog_session').secure)

@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  distDir: process.env.MUTTER_NEXT_DIST_DIR ?? '.next',
   turbopack: {
     root: process.cwd(),
   },

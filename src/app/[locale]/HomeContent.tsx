@@ -86,7 +86,7 @@ export default async function HomeContent({ locale, stats }: { locale: string; s
             href="/trending"
           >
             <span>
-              {locale === 'zh' ? 'GitHub 每日推荐' : 'GitHub Daily Pick'} · {latest.date}
+              {t('dailyPick')} · {latest.date}
             </span>
             <strong className="text-[1.4rem] wrap-anywhere">{pick.repo}</strong>
             <span className="ml-auto flex items-center gap-2 font-bold text-primary">

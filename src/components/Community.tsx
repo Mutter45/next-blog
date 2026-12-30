@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import EmailLogin from './EmailLogin'
@@ -8,6 +8,7 @@ import { Heart } from 'lucide-react'
 type Thread = {
   auth: boolean
   emailAuth: boolean
+  emailPreview: boolean
   login: string | null
   likes: number
   liked: boolean
@@ -17,18 +18,25 @@ type Thread = {
 const button =
   'rounded-full bg-muted px-4 py-2 text-sm font-medium hover:text-primary disabled:opacity-60'
 
+function mailAvatar(login: string) {
+  const avatars = ['🐻', '🐰', '🦊', '🐼', '🐱', '🦦', '🐹', '🐸']
+  let hash = 2166136261
+  for (const char of login) hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619) >>> 0
+  return avatars[hash % avatars.length]
+}
+
 function Profile({ login }: { login: string }) {
   const [broken, setBroken] = useState(false)
   if (login.startsWith('~'))
     return (
-      <span className="inline-flex items-center gap-2 break-all">
+      <span className="inline-flex min-w-0 items-center gap-2 break-all font-semibold">
         <span
           aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-primary"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-xl ring-1 ring-border"
         >
-          {login.slice(1, 2).toUpperCase()}
+          {mailAvatar(login)}
         </span>
-        {login.slice(1)}
+        <span>{login.slice(1)}</span>
       </span>
     )
   const url = 'https://github.com/' + encodeURIComponent(login)
@@ -263,17 +271,17 @@ export default function Community({ slug }: { slug: string }) {
                 </button>
               </div>
             </form>
-          ) : data.auth ? (
-            <a
-              className="inline-block rounded-full bg-primary text-primary-foreground px-5 py-3 text-sm font-semibold"
-              href={endpoint + '&login=' + locale}
-            >
-              {t('login')}
-            </a>
+          ) : data.auth || data.emailAuth ? (
+            <EmailLogin
+              endpoint={endpoint}
+              githubHref={endpoint + '&login=' + locale}
+              githubAuth={data.auth}
+              emailAuth={data.emailAuth}
+              emailPreview={data.emailPreview}
+            />
           ) : (
             <p className="text-secondary">{t('readonly')}</p>
           )}
-          {!data.login && data.emailAuth && <EmailLogin endpoint={endpoint} />}
           {data.comments.length === 0 && <p className="text-secondary">{t('empty')}</p>}
           <ol aria-live="polite">
             {data.comments.map((c) => (
