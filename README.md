@@ -50,11 +50,11 @@
 
 <!-- trending:start -->
 
-[2026-12-30](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-30) · 按当日新增 Star 排名
+[2026-12-31](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-31) · 按当日新增 Star 排名
 
-1. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)　**+2,508 ★**
-2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)　**+2,086 ★**
-3. [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat)　**+1,877 ★**
+1. [cursor/plugins](https://github.com/cursor/plugins)　**+2,574 ★**
+2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)　**+2,326 ★**
+3. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)　**+2,052 ★**
 
 <!-- trending:end -->
 
