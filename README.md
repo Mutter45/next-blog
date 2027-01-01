@@ -50,11 +50,11 @@
 
 <!-- trending:start -->
 
-[2026-12-31](https://next-blog-iota-wine.vercel.app/zh/trending?date=2026-12-31) · 按当日新增 Star 排名
+[2027-01-01](https://next-blog-iota-wine.vercel.app/zh/trending?date=2027-01-01) · 按当日新增 Star 排名
 
-1. [cursor/plugins](https://github.com/cursor/plugins)　**+2,574 ★**
-2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)　**+2,326 ★**
-3. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)　**+2,052 ★**
+1. [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker)　**+1,774 ★**
+2. [mattpocock/skills](https://github.com/mattpocock/skills)　**+1,489 ★**
+3. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)　**+1,260 ★**
 
 <!-- trending:end -->
 
