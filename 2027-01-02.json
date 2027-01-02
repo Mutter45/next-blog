@@ -1,0 +1,200 @@
+{
+  "date": "2027-01-02",
+  "capturedAt": "2027-01-02T07:32:45.224Z",
+  "projects": [
+    {
+      "repo": "physicsdolphin/nv-uefi-unlocker",
+      "growth": 1564,
+      "stars": 10052,
+      "language": "Rust",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "reason": "可显著提升FP16~FP8算力（最高约2.6×），操作无需刷写BIOS，断电即恢复，适合快速实验和性能调优。",
+      "summary": "提供在UEFI阶段解锁NVIDIA显卡被限制的Tensor/RT单元，实现SM、TPC、GPC等硬件单元恢复，提升AI算力，无需刷VBIOS。",
+      "highlights": "利用SEC2擦除、FWSEC/WPR2签名引导和自定义PLM载荷，在启动前修改显卡固件Fuse，支持多代RTX/GTX系列的SM、TPC、GPC解锁及ReBAR扩展。",
+      "audience": "需要在Windows、Linux或Hackintosh上提升NVIDIA显卡AI性能的开发者、科研人员及高性能计算爱好者。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "growth": 1051,
+      "stars": 365251,
+      "language": "Shell",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "reason": "技能轻量、可自行编辑，针对常见的模型误解和冗余问题提供实用交互方案，值得尝试以提升 AI 辅助开发的准确性。",
+      "summary": "提供一套可组合、易适配的 AI 编程技能，帮助工程师在使用 Claude、Codex 等代码助手时避免误解和冗余输出。",
+      "highlights": "通过 `/grill-me`、`/grill-with-docs` 等指令，引导模型提问澄清需求；插件化安装，支持多种模型和 issue tracker，使用 shell 脚本快速部署。",
+      "audience": "日常使用 AI 编程助手的开发者、团队技术负责人，尤其在需求对齐和代码生成效率要求高的项目中。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "growth": 909,
+      "stars": 228643,
+      "language": "TypeScript",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "reason": "项目实现了即插即用的 API，兼顾本地与云端部署，支持多种抓取模式并提供结构化输出，适合快速集成并降低 token 消耗。",
+      "summary": "Firecrawl 为 AI 代理提供网页抓取、搜索与结构化数据获取的基础设施，使代理能够直接从互联网和专用数据源获取干净的 Markdown、JSON 等内容。",
+      "highlights": "提供本地二进制、云服务和自托管三种部署方式；支持 JavaScript 动态页面、实时爬取、全站抓取、URL 映射、批量抓取；通过 Alexandria 接入公司备案、法院记录、科研论文等原始数据源。",
+      "audience": "需要为 LLM 或聊天机器人获取网页或专业数据的开发者、AI 产品团队，以及想自行部署或在云端使用网页抓取服务的技术人员。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "soxoj/maigret",
+      "growth": 684,
+      "stars": 43961,
+      "language": "Python",
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "reason": "项目已被数千开源项目依赖，具备丰富站点库、跨平台支持和可视化报告，学习或直接使用可显著提升信息收集效率。",
+      "summary": "Maigret 通过仅有的用户名，在 30,000+ 网站上枚举账号并收集公开信息，帮助快速构建个人档案。",
+      "highlights": "使用 Python 实现，默认检查 500 大流量站点，可全站或按标签筛选；支持递归搜索、Tor/I2P、自动更新站点库，并提供 Web UI 与可选 AI 汇总。",
+      "audience": "适用于安全研究员、情报分析员、渗透测试和其他需要进行 OSINT 人物调查的技术人员及相关企业。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "KeygraphHQ/shannon",
+      "growth": 444,
+      "stars": 56581,
+      "language": "TypeScript",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "reason": "提供源码到实际利用的全链路自动化，可在每次构建时即时发现可利用漏洞，降低人工渗透成本，且完全开源可自托管。",
+      "summary": "Shannon 是一个本地运行的 AI 自动渗透测试工具，针对 Web 应用和 API，先分析源码找攻击面，再实际利用验证漏洞。",
+      "highlights": "通过源码静态分析结合浏览器自动化和命令行工具，实时执行利用脚本，只报告成功的 PoC，支持 Git worktree、模型调速和 OpenAI 访问检查。",
+      "audience": "适用于开发团队、DevOps 和安全工程师，需要在 CI/CD 流程中快速检测代码安全的场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "growth": 397,
+      "stars": 56954,
+      "language": "JavaScript",
+      "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "reason": "组件种类丰富且可自定义，配套 AI 集成和创意工具，降低实现动画和 UI 的时间成本。",
+      "summary": "提供 220+ 可动画的 React/Next.js 组件库，帮助快速构建视觉突出的网页和交互体验。",
+      "highlights": "组件分 JS/TS 与 CSS/Tailwind 版，配有实时演示；通过 shadcn CLI 与 MCP 服务器，AI 代码助手可直接搜索、预览并安装。",
+      "audience": "前端开发者、设计师及使用 AI 编码助手的团队，适用于产品、营销页面及交互丰富的 Web 项目。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "OpenBMB/MiniCPM-o",
+      "growth": 362,
+      "stars": 28446,
+      "language": "Python",
+      "description": "See, listen, and speak while thinking and acting.",
+      "reason": "提供了业界领先的全双工全模态能力、开源实现和跨硬件加速，适合学习和快速部署实时多模态 AI 系统。",
+      "summary": "MiniCPM‑o 5.5 是首个原生全双工全模态代理模型，能在思考、说话的同时持续观看视频、监听音频并调用工具，实现实时交互与自主行动。",
+      "highlights": "采用 35B‑A3B MoE 架构并通过时间分复用（TDM）实现视频、音频、语言、推理和工具调用的并行流；支持 DuFlex 定制交互、前后台模型协同以及 LES 2.0 加速，实现低延迟本地推理。",
+      "audience": "适用于需要实时多模态交互的开发者、AI 助手产品、机器人和增强现实应用场景，尤其在移动端或需要低时延的环境中使用。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "hatchet-dev/hatchet",
+      "growth": 309,
+      "stars": 9234,
+      "language": "Go",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "reason": "采用数据库持久化、实时监控和灵活的调度策略，易于自托管或使用云服务，值得尝试以降低自行实现任务编排的成本。",
+      "summary": "Hatchet 提供一个用于后台任务、AI 代理和持久化工作流的编排引擎，解决大规模任务调度、可靠性和可观测性问题。",
+      "highlights": "使用 Postgres 作为持久层，支持多语言（Python、TypeScript、Go、Ruby），提供重试、Cron、事件触发、优先级、速率限制等丰富调度机制。",
+      "audience": "适合需要可靠后台任务、复杂工作流或 AI 代理编排的开发者、运维团队，尤其在微服务、数据管道和高可用系统场景下使用。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "growth": 200,
+      "stars": 86709,
+      "language": "Python",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "reason": "提供一站式本地部署、快速推理和低成本微调，且兼容多硬件和开放 API，适合学习和实际部署。",
+      "summary": "提供跨平台桌面应用，支持本地运行与训练大语言模型和扩散模型，涵盖多种硬件与格式。",
+      "highlights": "通过自研内核、MoE/engram 卸载、GPU/CPU/Vulkan 加速，实现超高速推理与低显存微调，支持 GGUF、MLX、FP8 等多种模型格式。",
+      "audience": "AI 开发者、科研人员及希望在本地离线使用大模型的企业用户，适用于模型推理、微调及多模态任务。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "huggingface/speech-to-speech",
+      "growth": 195,
+      "stars": 14897,
+      "language": "Python",
+      "description": "Build voice agents with open-source models",
+      "reason": "项目提供完整可运行示例和跨平台支持，且可自行替换模型，便于学习和定制离线语音系统。",
+      "summary": "提供本地运行的低延迟语音代理，使用开源模型实现全链路语音交互，无需云服务或 APIKey。",
+      "highlights": "核心流水线为 Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3‑TTS，各阶段可替换；通过 WebSocket/WebRTC 兼容 OpenAI Realtime 协议。",
+      "audience": "适用于开发本地语音助手、机器人或需要离线语音交互的研发人员、爱好者，尤其在对隐私或网络受限的场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    }
+  ],
+  "ai": [
+    {
+      "repo": "KeygraphHQ/shannon",
+      "growth": 444,
+      "stars": 56581,
+      "language": "TypeScript",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "reason": "提供源码到实际利用的全链路自动化，可在每次构建时即时发现可利用漏洞，降低人工渗透成本，且完全开源可自托管。",
+      "summary": "Shannon 是一个本地运行的 AI 自动渗透测试工具，针对 Web 应用和 API，先分析源码找攻击面，再实际利用验证漏洞。",
+      "highlights": "通过源码静态分析结合浏览器自动化和命令行工具，实时执行利用脚本，只报告成功的 PoC，支持 Git worktree、模型调速和 OpenAI 访问检查。",
+      "audience": "适用于开发团队、DevOps 和安全工程师，需要在 CI/CD 流程中快速检测代码安全的场景。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "DavidHDev/react-bits",
+      "growth": 397,
+      "stars": 56954,
+      "language": "JavaScript",
+      "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "reason": "组件种类丰富且可自定义，配套 AI 集成和创意工具，降低实现动画和 UI 的时间成本。",
+      "summary": "提供 220+ 可动画的 React/Next.js 组件库，帮助快速构建视觉突出的网页和交互体验。",
+      "highlights": "组件分 JS/TS 与 CSS/Tailwind 版，配有实时演示；通过 shadcn CLI 与 MCP 服务器，AI 代码助手可直接搜索、预览并安装。",
+      "audience": "前端开发者、设计师及使用 AI 编码助手的团队，适用于产品、营销页面及交互丰富的 Web 项目。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "hatchet-dev/hatchet",
+      "growth": 309,
+      "stars": 9234,
+      "language": "Go",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "reason": "采用数据库持久化、实时监控和灵活的调度策略，易于自托管或使用云服务，值得尝试以降低自行实现任务编排的成本。",
+      "summary": "Hatchet 提供一个用于后台任务、AI 代理和持久化工作流的编排引擎，解决大规模任务调度、可靠性和可观测性问题。",
+      "highlights": "使用 Postgres 作为持久层，支持多语言（Python、TypeScript、Go、Ruby），提供重试、Cron、事件触发、优先级、速率限制等丰富调度机制。",
+      "audience": "适合需要可靠后台任务、复杂工作流或 AI 代理编排的开发者、运维团队，尤其在微服务、数据管道和高可用系统场景下使用。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "growth": 200,
+      "stars": 86709,
+      "language": "Python",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "reason": "提供一站式本地部署、快速推理和低成本微调，且兼容多硬件和开放 API，适合学习和实际部署。",
+      "summary": "提供跨平台桌面应用，支持本地运行与训练大语言模型和扩散模型，涵盖多种硬件与格式。",
+      "highlights": "通过自研内核、MoE/engram 卸载、GPU/CPU/Vulkan 加速，实现超高速推理与低显存微调，支持 GGUF、MLX、FP8 等多种模型格式。",
+      "audience": "AI 开发者、科研人员及希望在本地离线使用大模型的企业用户，适用于模型推理、微调及多模态任务。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "growth": 177,
+      "stars": 6065,
+      "language": "Python",
+      "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "reason": "可在 CI 中自动化完整评估，提升技能可靠性并降低安全风险，值得尝试。",
+      "summary": "提供多层次框架，检测 AI 代理技能和插件的质量、安全、兼容性及实际行为影响。",
+      "highlights": "通过 500+ 静态规则、SkillSpector、Gitleaks、Bandit 等工具实现无钥匙质量检查，并支持实时代理评估与去重。",
+      "audience": "AI 代理开发者、插件作者以及 CI/CD 管理者，适用于 GitHub/GitLab 项目。",
+      "analysisModel": "openai/gpt-oss-120b"
+    },
+    {
+      "repo": "t8y2/motty",
+      "growth": 124,
+      "stars": 7107,
+      "language": "Go",
+      "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "reason": "项目提供统一界面、强加密和多协议支持，免除多工具切换，且开源、无统计数据，适合关注安全和效率的用户学习或试用。",
+      "summary": "Motty 将 SSH、SFTP、端口转发、VNC/RDP、AI 助手等功能整合在单窗口的原生桌面客户端，实现会话统一管理。",
+      "highlights": "采用 Go 编写，原生窗口无 WebView，支持本地与 Docker 浏览器版；使用 AES‑256‑GCM 加密存储密码，系统密钥库保存密钥；提供标签、分屏、快捷键调度，支持 Mosh、VNC、RDP 通过 SSH 隧道。",
+      "audience": "系统管理员、开发者及需要远程管理多主机的技术人员，尤其在 Linux、macOS、Windows 环境或 NAS、无头服务器上使用。",
+      "analysisModel": "openai/gpt-oss-120b"
+    }
+  ]
+}
